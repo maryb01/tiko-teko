@@ -245,9 +245,27 @@ form .primary {
 
 .games {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 13px;
+    gap: 18px;
     margin-top: 15px
+}
+
+.category-block {
+    display: grid;
+    gap: 12px
+}
+
+.category-title {
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: .12em;
+    color: #4d4d6f;
+    text-transform: uppercase
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px
 }
 
 .gamecard {
@@ -360,6 +378,18 @@ form .primary {
     min-height: 24px;
     font-weight: 800;
     color: #428568
+}
+
+#next {
+    min-width: 180px;
+    min-height: 46px;
+    font-size: 1rem;
+    box-shadow: 0 8px 18px rgba(99, 91, 218, .18)
+}
+
+#next.cta-ready {
+    background: linear-gradient(135deg, #635bda, #7c6ef5);
+    transform: translateY(-1px)
 }
 
 #feedback.error {
@@ -699,8 +729,8 @@ footer {
 }
 
 @media(max-width:850px) {
-    .games {
-        grid-template-columns: repeat(3, 1fr)
+    .games-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
     }
 
     .screen#profile {
@@ -732,7 +762,7 @@ footer {
         margin-top: 20px
     }
 
-    .games {
+    .games-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px
     }
@@ -894,6 +924,8 @@ body {
     top: 78px;
     right: 16px;
     width: min(370px, calc(100vw - 32px));
+    max-height: calc(100vh - 96px);
+    overflow: auto;
     z-index: 20;
     background: #fff;
     border: 1px solid var(--line);
@@ -921,12 +953,144 @@ body {
 }
 
 .accessibility-actions button {
-    font-size: .83rem;
-    padding: 10px 8px
+    font-size: .78rem;
+    padding: 9px 8px;
+    line-height: 1.3
 }
 
 .accessibility-panel p {
     margin: 9px 0 13px
+}
+
+.language-block,
+.tts-controls {
+    display: grid;
+    gap: 7px;
+    margin: 10px 0
+}
+
+.tts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+}
+
+.tts-controls button,
+.tts-controls select,
+.tts-controls input,
+.language-block select {
+    width: 100%
+}
+
+.tts-controls button,
+.tts-row button,
+.language-block select,
+.tts-controls select {
+    min-height: 40px
+}
+
+.build-wrap {
+    display: grid;
+    gap: 16px
+}
+
+.build-preview,
+.build-board {
+    display: grid;
+    gap: 8px;
+    justify-content: center
+}
+
+.build-preview {
+    grid-template-columns: repeat(3, minmax(40px, 52px));
+    margin: 0 auto
+}
+
+.build-row {
+    display: contents
+}
+
+.build-preview-cell,
+.build-cell {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.7rem;
+    border: 1px solid var(--line);
+    background: #f6f7ff
+}
+
+.build-board {
+    grid-template-columns: repeat(3, minmax(52px, 62px));
+    margin: 0 auto
+}
+
+.build-cell {
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: inset 0 0 0 1px rgba(99, 91, 218, .08)
+}
+
+.build-cell:hover {
+    transform: translateY(-1px)
+}
+
+.build-palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center
+}
+
+.build-block {
+    min-width: 72px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: .92rem
+}
+
+.build-block.selected {
+    border-color: var(--purple);
+    background: #efeaff;
+    box-shadow: 0 0 0 2px rgba(101, 89, 222, .12)
+}
+
+.build-help {
+    text-align: center;
+    color: #5d5c75;
+    font-weight: 700
+}
+
+.completion-panel {
+    margin-top: 18px;
+    padding: 18px;
+    background: linear-gradient(135deg, #fef6d8, #eef7ff);
+    border: 1px solid #f0d989;
+    border-radius: 16px;
+    text-align: center
+}
+
+.completion-panel h2 {
+    margin-bottom: 10px;
+    font-size: clamp(1.5rem, 4vw, 2rem)
+}
+
+.completion-panel p {
+    margin: 10px 0;
+    color: #3d3b5b
+}
+
+.completion-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px
 }
 
 .mascot-area {
@@ -3744,4 +3908,708 @@ body.reduce-motion .url-part.bad {
     .vr-pad {
         display: flex
     }
+}
+
+/* =====================================================================
+   JOGOS DE ROBÔS — Invasão dos Bots · Cavaleiro das Cavernas ·
+   Programa o Golo · Quem Quer Ser Tiko-Milionário
+   ===================================================================== */
+.rb-stage {
+    position: relative
+}
+
+.rb-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(180deg, #0a1230ee, #16286aee);
+    z-index: 2
+}
+
+.rb-overlay.hidden {
+    display: none
+}
+
+.rb-overlay h3 {
+    margin: 0;
+    font-size: 1.6rem
+}
+
+.rb-overlay p {
+    margin: 0;
+    max-width: 520px
+}
+
+.rb-overlay .rb-art {
+    font-size: 2.6rem
+}
+
+.rb-overlay .rb-new {
+    background: #ffd84a;
+    color: #1b1b40;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-weight: 800
+}
+
+.rb-msg {
+    text-align: center;
+    min-height: 1.6em;
+    font-weight: 800;
+    margin: 8px 0
+}
+
+.iz-input {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+    font-weight: 800
+}
+
+.iz-input input {
+    width: 96px;
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 8px;
+    border-radius: 12px;
+    border: 3px solid var(--purple)
+}
+
+#izCanvas,
+#cvCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    outline: none
+}
+
+#izCanvas:focus-visible,
+#cvCanvas:focus-visible {
+    box-shadow: 0 0 0 3px var(--purple) inset
+}
+
+.cv-pad {
+    flex-wrap: wrap
+}
+
+.frame-robo {
+    background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #1769d2, #9be72e, #7df9ff, #1769d2) border-box;
+    box-shadow: 0 0 .5em #9be72e99
+}
+
+/* ----- Programa o Golo ----- */
+.gl-wrap {
+    max-width: 980px;
+    margin: 0 auto
+}
+
+.gl-goal {
+    background: var(--pale);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin: 0 0 12px
+}
+
+.gl-goal span {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px
+}
+
+.gl-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start
+}
+
+.gl-pitch {
+    display: grid;
+    grid-template-columns: repeat(var(--gw), 1fr);
+    border: 4px solid #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 22px #101a3a44;
+    max-width: 560px;
+    background: #37b25d
+}
+
+.gl-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #37b25d;
+    font-size: clamp(1.1rem, 4.2vw, 2rem);
+    line-height: 1
+}
+
+.gl-cell.alt {
+    background: #2f9f52
+}
+
+.gl-cell.goal {
+    box-shadow: inset 0 0 0 3px #fff
+}
+
+.gl-gl {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: .6
+}
+
+.gl-bot {
+    position: relative
+}
+
+.gl-bot i {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    font-style: normal;
+    font-size: .45em;
+    background: #fff;
+    color: #1769d2;
+    border-radius: 6px;
+    padding: 1px 3px;
+    font-weight: 900
+}
+
+.gl-ball {
+    position: absolute;
+    right: 4%;
+    top: 4%;
+    font-size: .8em
+}
+
+.gl-legend {
+    font-size: .9rem;
+    color: var(--muted);
+    margin: 8px 0 0
+}
+
+.gl-code {
+    display: flex;
+    flex-direction: column;
+    gap: 8px
+}
+
+.gl-lim {
+    font-weight: 800
+}
+
+.gl-lim.over b {
+    color: #c62828
+}
+
+.gl-pal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px
+}
+
+.gl-pal button {
+    font-weight: 800
+}
+
+.gl-where {
+    font-size: .9rem;
+    color: var(--muted)
+}
+
+.gl-prog {
+    min-height: 120px;
+    background: #fff;
+    border: 2px dashed var(--purple);
+    border-radius: 14px;
+    padding: 8px 10px
+}
+
+.gl-b {
+    background: #fff;
+    border: 2px solid var(--purple);
+    border-radius: 12px;
+    padding: 6px 10px;
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 800
+}
+
+.gl-b.gl-c {
+    display: block;
+    background: var(--pale)
+}
+
+.gl-b.gl-c.active {
+    outline: 3px solid #f5a623
+}
+
+.gl-bh {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.gl-sel {
+    flex: 1;
+    text-align: left;
+    font-weight: 800
+}
+
+.gl-ctl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px
+}
+
+.gl-ctl button,
+.gl-x {
+    min-width: 34px;
+    padding: 4px 8px
+}
+
+.gl-x {
+    background: #ffe5e8;
+    border-color: #ff9aa8
+}
+
+.gl-body {
+    margin: 6px 0 0 12px;
+    padding-left: 10px;
+    border-left: 4px solid var(--purple)
+}
+
+.gl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+@media (max-width: 820px) {
+    .gl-main {
+        grid-template-columns: 1fr
+    }
+}
+
+/* ----- Quem Quer Ser Tiko-Milionário ----- */
+.mq-wrap {
+    background: linear-gradient(180deg, #0a1240, #1b2a8a);
+    color: #fff;
+    border-radius: 18px;
+    padding: 14px;
+    border: 3px solid #f5c518;
+    max-width: 980px;
+    margin: 0 auto
+}
+
+.mq-head {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: #ffd84a;
+    margin-bottom: 10px
+}
+
+.mq-main {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 14px
+}
+
+.mq-ladder {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px
+}
+
+.mq-ladder li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #ffffff14;
+    font-weight: 800
+}
+
+.mq-ladder li span {
+    opacity: .7
+}
+
+.mq-ladder li.now {
+    background: #f5c518;
+    color: #1b1b40
+}
+
+.mq-ladder li.done {
+    background: #2e9b4f
+}
+
+.mq-life {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px
+}
+
+.mq-life button {
+    background: #122080;
+    color: #fff;
+    border: 2px solid #f5c518;
+    border-radius: 999px;
+    font-weight: 800
+}
+
+.mq-life button:disabled {
+    opacity: .4;
+    text-decoration: line-through
+}
+
+.mq-q {
+    background: #0c1760;
+    border: 3px solid #f5c518;
+    border-radius: 16px;
+    padding: 14px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    min-height: 4.5em;
+    display: flex;
+    align-items: center
+}
+
+.mq-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0
+}
+
+.mq-opt {
+    background: #0c1760;
+    color: #fff;
+    border: 3px solid #7f8cff;
+    border-radius: 999px;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 52px
+}
+
+.mq-opt b {
+    color: #ffd84a;
+    margin-right: 8px
+}
+
+.mq-opt.sel {
+    background: #f5a623;
+    color: #1b1b40;
+    border-color: #fff
+}
+
+.mq-opt.sel b {
+    color: #1b1b40
+}
+
+.mq-opt.right {
+    background: #2e9b4f;
+    border-color: #fff;
+    color: #fff
+}
+
+.mq-opt.wrong {
+    background: #c62828;
+    border-color: #fff;
+    color: #fff
+}
+
+.mq-opt.gone {
+    opacity: .3
+}
+
+.mq-final {
+    text-align: center
+}
+
+.mq-info {
+    min-height: 2.4em;
+    margin-top: 8px;
+    font-weight: 700;
+    text-align: center
+}
+
+.mq-poll div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin: 3px 0
+}
+
+.mq-bar {
+    display: inline-block;
+    width: 160px;
+    height: 14px;
+    background: #ffffff22;
+    border-radius: 8px;
+    overflow: hidden
+}
+
+.mq-bar i {
+    display: block;
+    height: 100%;
+    background: #ffd84a
+}
+
+@media (max-width: 760px) {
+    .mq-main {
+        grid-template-columns: 1fr
+    }
+
+    .mq-ladder {
+        flex-direction: row-reverse;
+        flex-wrap: wrap;
+        font-size: .8rem
+    }
+
+    .mq-opts {
+        grid-template-columns: 1fr
+    }
+}
+
+body.high-contrast .gl-cell,
+body.high-contrast .gl-cell.alt {
+    background: #fff;
+    outline: 1px solid #000
+}
+
+body.high-contrast .mq-wrap {
+    background: #000;
+    border-color: #fff
+}
+
+/* =====================================================================
+   Constrói e Destrói · Jogo do Galo · Procura as Teclas · labirinto com nevoeiro
+   ===================================================================== */
+.ab-ctl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0
+}
+
+.ab-ctl label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800
+}
+
+.ab-ctl input[type=range] {
+    width: min(220px, 42vw)
+}
+
+.ab-ctl button[aria-pressed="true"] {
+    background: var(--purple);
+    color: #fff
+}
+
+#abCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+    cursor: crosshair
+}
+
+.ga-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center
+}
+
+.ga-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    justify-content: center
+}
+
+.ga-tiko {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 200px
+}
+
+.ga-tiko img {
+    height: auto;
+    filter: drop-shadow(0 6px 10px #0003)
+}
+
+.ga-say {
+    background: var(--pale);
+    border: 2px solid var(--purple);
+    border-radius: 16px;
+    padding: 8px 12px;
+    min-height: 3.2em;
+    margin: 0;
+    font-weight: 800
+}
+
+.ga-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: min(330px, 80vw)
+}
+
+.ga-cell {
+    aspect-ratio: 1;
+    font-size: clamp(2rem, 9vw, 3.4rem);
+    border-radius: 16px;
+    border: 3px solid var(--purple);
+    background: #fff;
+    cursor: pointer;
+    padding: 0
+}
+
+.ga-cell:disabled {
+    cursor: default;
+    opacity: 1
+}
+
+.ga-cell.hint {
+    background: #fff4c2;
+    box-shadow: 0 0 0 4px #ffd166
+}
+
+.ga-stat {
+    font-weight: 900;
+    margin: 12px 0 4px
+}
+
+.kh-wrap {
+    max-width: 860px;
+    margin: 0 auto
+}
+
+.kh-title {
+    margin: 0 0 8px
+}
+
+.kh-text {
+    background: #fff;
+    border: 3px solid var(--purple);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font: 700 clamp(1.1rem, 3.4vw, 1.5rem)/1.6 "Courier New", monospace;
+    word-break: break-word
+}
+
+.kh-text span.done {
+    color: #1b9a55
+}
+
+.kh-text span.cur {
+    background: #ffd166;
+    border-radius: 4px;
+    box-shadow: 0 2px 0 #b8860b
+}
+
+.kh-board {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 14px 0;
+    align-items: center
+}
+
+.kh-row {
+    display: flex;
+    gap: 5px;
+    justify-content: center
+}
+
+.kh-key {
+    min-width: clamp(26px, 7.4vw, 48px);
+    height: clamp(34px, 8vw, 48px);
+    padding: 0 6px;
+    border-radius: 10px;
+    border: 2px solid var(--purple);
+    background: #fff;
+    font-weight: 900;
+    cursor: pointer
+}
+
+.kh-key.kh-shift {
+    min-width: 90px
+}
+
+.kh-key.kh-space {
+    min-width: min(380px, 56vw)
+}
+
+.kh-key.want {
+    background: #ffd166;
+    box-shadow: 0 0 0 4px #ffd16688;
+    transform: translateY(-2px)
+}
+
+.kh-key.shift-on {
+    background: var(--purple);
+    color: #fff
+}
+
+.kh-key.bad {
+    background: #ff6b6b;
+    color: #fff
+}
+
+.kh-stat {
+    text-align: center;
+    font-weight: 800;
+    min-height: 1.6em
+}
+
+.maze .cell.fog {
+    background: #2a2c45;
+    color: transparent
+}
+
+body.high-contrast .kh-key.want {
+    background: #ff0;
+    color: #000
+}
+
+body.high-contrast .ga-cell {
+    border-color: #000
 }

@@ -1,19 +1,42 @@
 /* TIKO TEKO — plataforma educativa
    Conquistas, missão diária e jogos. Tudo fica guardado no navegador do aluno. */
 const $ = id => document.getElementById(id);
-const TOTAL = 12, TOTAL_GAMES = 20;
+const GAME_LEVELS = 24, ACTIVITY_LEVELS = 12;   // jogos: 24 níveis · atividades: 12 níveis
 const PROFILE = 'tikoTekoSessionProfileV2', PROFILE_INDEX = 'tikoTekoBrowserProfilesV1';
-const GAME_IDS = ['keys', 'memory', 'pairs', 'safety', 'sequence', 'typing', 'wordsearch', 'pixelart', 'truefalse', 'maze', 'internet-run', 'workshop', 'search', 'word', 'excel', 'ppt', 'files', 'network', 'virusrush', 'ergo'];
-const OFFICE_IDS = ['word', 'excel', 'ppt', 'files'], NEW_IDS = ['files', 'network', 'virusrush', 'ergo'];
+const GAME_IDS = ['keys', 'keyhunt', 'memory', 'pairs', 'safety', 'sequence', 'wordsearch', 'pixelart', 'build', 'galo', 'truefalse', 'maze', 'internet-run', 'workshop', 'search', 'word', 'excel', 'ppt', 'files', 'network', 'virusrush', 'ergo', 'invasao', 'cavaleiro', 'golo', 'milionario'];
+const TOTAL_GAMES = GAME_IDS.length;
+const OFFICE_IDS = ['word', 'excel', 'ppt', 'files'], NEW_IDS = ['keyhunt', 'build', 'galo'], ROBOT_IDS = ['invasao', 'cavaleiro', 'golo', 'milionario'];
+const GAME_CATEGORY_MAP = {
+    games: ['pixelart', 'build', 'galo', 'maze', 'internet-run', 'virusrush', 'invasao', 'cavaleiro', 'golo', 'milionario'],
+    activities: GAME_IDS.filter(id => !['pixelart', 'build', 'galo', 'maze', 'internet-run', 'virusrush', 'invasao', 'cavaleiro', 'golo', 'milionario'].includes(id))
+};
+const levelsOf = id => GAME_CATEGORY_MAP.games.includes(id) ? GAME_LEVELS : ACTIVITY_LEVELS;
+const TOTAL_LEVELS = GAME_IDS.reduce((n, id) => n + levelsOf(id), 0);
+const I18N = {
+    pt: {
+        home: 'Início', achievements: '🏅 Conquistas', accessibility: '♿ Acessibilidade', welcome: 'Olá! Eu sou o Tiko Teko!', explore: 'Explorar jogos ↓', level: 'Nível', next: 'Seguinte →', back: '← Voltar aos jogos', title: 'O teu título', mission: 'Missão do dia', gamesHeader: 'Todos os jogos e atividades', categoryGames: 'JOGOS', categoryActivities: 'ATIVIDADES', categorySpecial: 'ESPECIAL', clickNext: 'CLICA EM SEGUINTE PARA CONTINUAR PARA O PRÓXIMO NÍVEL', completed: 'JOGO CONCLUÍDO!', languageLabel: 'Idioma', ttsPlay: 'Ler em voz alta', ttsPause: 'Pausar', ttsStop: 'Parar', ttsRate: 'Velocidade', ttsVoice: 'Voz', defaultVoice: 'Voz padrão', increaseText: 'A+ Aumentar texto', decreaseText: 'A− Diminuir texto', highContrast: '◐ Alto contraste', reduceMotion: '⏸ Reduzir animações', easyRead: 'Aa Letra fácil de ler', resetPreferences: 'Repor preferências', congrats: 'PARABÉNS! CONSEGUISTE!', allDone: 'Concluíste todos os níveis!', proud: 'O Tiko Teko está orgulhoso de ti! ☺️ Continua a aprender, a explorar e a divertir-te!', returnGames: 'Voltar aos jogos', replay: 'Jogar outra vez'
+    },
+    en: {
+        home: 'Home', achievements: '🏅 Achievements', accessibility: '♿ Accessibility', welcome: 'Hello! I am Tiko Teko!', explore: 'Explore games ↓', level: 'Level', next: 'Next →', back: '← Back to games', title: 'Your title', mission: 'Daily mission', gamesHeader: 'All games and activities', categoryGames: 'GAMES', categoryActivities: 'ACTIVITIES', categorySpecial: 'SPECIAL', clickNext: 'CLICK NEXT TO CONTINUE TO THE NEXT LEVEL', completed: 'GAME COMPLETED!', languageLabel: 'Language', ttsPlay: 'Read aloud', ttsPause: 'Pause', ttsStop: 'Stop', ttsRate: 'Speed', ttsVoice: 'Voice', defaultVoice: 'Default voice', increaseText: 'A+ Increase text', decreaseText: 'A− Decrease text', highContrast: '◐ High contrast', reduceMotion: '⏸ Reduce motion', easyRead: 'Aa Easy-to-read text', resetPreferences: 'Reset preferences', congrats: 'CONGRATULATIONS! YOU DID IT!', allDone: 'You completed all the levels!', proud: 'Tiko and Teko are proud of you. Keep learning, exploring, and having fun!', returnGames: 'Return to games', replay: 'Replay'
+    },
+    es: {
+        home: 'Inicio', achievements: '🏅 Logros', accessibility: '♿ Accesibilidad', welcome: '¡Hola! Soy Tiko Teko!', explore: 'Explorar juegos ↓', level: 'Nivel', next: 'Siguiente →', back: '← Volver a los juegos', title: 'Tu título', mission: 'Misión diaria', gamesHeader: 'Todos los juegos y actividades', categoryGames: 'JUEGOS', categoryActivities: 'ACTIVIDADES', categorySpecial: 'ESPECIAL', clickNext: 'HAZ CLIC EN SIGUIENTE PARA CONTINUAR AL SIGUIENTE NIVEL', completed: '¡JUEGO COMPLETADO!', languageLabel: 'Idioma', ttsPlay: 'Leer en voz alta', ttsPause: 'Pausar', ttsStop: 'Detener', ttsRate: 'Velocidad', ttsVoice: 'Voz', defaultVoice: 'Voz predeterminada', increaseText: 'A+ Aumentar texto', decreaseText: 'A− Reducir texto', highContrast: '◐ Alto contraste', reduceMotion: '⏸ Reducir animaciones', easyRead: 'Aa Texto fácil de leer', resetPreferences: 'Restablecer preferencias', congrats: '¡FELICIDADES! ¡LO LOGRASTE!', allDone: '¡Completaste todos los niveles!', proud: 'Tiko y Teko están orgullosos de ti. ¡Sigue aprendiendo, explorando y divirtiéndote!', returnGames: 'Volver a los juegos', replay: 'Jugar otra vez'
+    },
+    fr: {
+        home: 'Accueil', achievements: '🏅 Récompenses', accessibility: '♿ Accessibilité', welcome: 'Bonjour ! Je suis Tiko Teko !', explore: 'Explorer les jeux ↓', level: 'Niveau', next: 'Suivant →', back: '← Retour aux jeux', title: 'Votre titre', mission: 'Mission du jour', gamesHeader: 'Tous les jeux et activités', categoryGames: 'JEUX', categoryActivities: 'ACTIVITÉS', categorySpecial: 'SPÉCIAL', clickNext: 'CLIQUEZ SUR SUIVANT POUR CONTINUER AU NIVEAU SUIVANT', completed: 'JEU TERMINÉ !', languageLabel: 'Langue', ttsPlay: 'Lire à voix haute', ttsPause: 'Pause', ttsStop: 'Arrêter', ttsRate: 'Vitesse', ttsVoice: 'Voix', defaultVoice: 'Voix par défaut', increaseText: 'A+ Augmenter le texte', decreaseText: 'A− Réduire le texte', highContrast: '◐ Contraste élevé', reduceMotion: '⏸ Réduire les animations', easyRead: 'Aa Texte facile à lire', resetPreferences: 'Réinitialiser', congrats: 'FÉLICITATIONS ! BRAVO !', allDone: 'Tu as terminé tous les niveaux !', proud: 'Tiko et Teko sont fiers de toi. Continue à apprendre, explorer et t’amuser !', returnGames: 'Retour aux jeux', replay: 'Rejouer'
+    }
+};
 const A = {
-    keys: ['⌨️', 'À Procura das Teclas', 'Descobre teclas e atalhos.'],
+    keys: ['⌨️', 'Função das Teclas', 'Descobre para que serve cada tecla e os atalhos.'],
+    keyhunt: ['🔎', 'Procura as Teclas', 'Encontra as teclas no teclado e transcreve textos sobre tecnologia.'],
     memory: ['🧠', 'Memória TIC', 'Encontra todos os pares.'],
     pairs: ['🔗', 'Liga os Pares', 'Relaciona equipamentos e funções.'],
     safety: ['🛡️', 'Segurança Digital', 'Escolhe a atitude mais segura.'],
     sequence: ['🔢', 'Sequências', 'Descobre o elemento seguinte.'],
-    typing: ['✍️', 'Soletra', 'Ouve, lê a pista e escreve a palavra.'],
     wordsearch: ['🔎', 'Sopa de Letras', 'Encontra palavras TIC.'],
     pixelart: ['🎨', 'Pixel Art TIC — Edição Especial', 'Pinta píxeis e reproduz modelos.'],
+    build: ['🧱', 'Constrói e Destrói', 'Lança robôs com a fisga para destruir estruturas e constrói defesas para proteger o PC do Tiko.'],
+    galo: ['🐓', 'Jogo do Galo', 'Joga ao galo contra o Tiko Teko: ganha, empata e vai subindo de nível!'],
     truefalse: ['✅', 'Verdadeiro ou Falso', 'Testa os teus conhecimentos.'],
     maze: ['🧭', 'TICO MAZE', 'Encontra a saída do labirinto.'],
     'internet-run': ['⚡', 'Danger Zone', 'Aventura de plataformas: salta, esmaga vírus, recolhe moedas e resgata mini-bots!'],
@@ -25,17 +48,23 @@ const A = {
     files: ['🗂️', 'Ficheiros e Pastas', 'Arruma ficheiros e reconhece as extensões.'],
     network: ['🛜', 'Redes', 'Segue o caminho de uma mensagem pela rede.'],
     virusrush: ['🦠', 'Vírus Rush', 'Salta, desliza nas paredes e foge de vírus e hackers!'],
-    ergo: ['🪑', 'Postura Perfeita', 'Aprende as regras de ergonomia e cuida do teu corpo.']
+    ergo: ['🪑', 'Postura Perfeita', 'Aprende as regras de ergonomia e cuida do teu corpo.'],
+    invasao: ['🛸', 'Invasão dos Bots', 'Escreve depressa as palavras TIC para destruir os bots invasores!'],
+    cavaleiro: ['🗡️', 'Cavaleiro das Cavernas', 'Explora cavernas, derrota bugs e vence os chefes com o teu robô cavaleiro!'],
+    golo: ['⚽', 'Programa o Golo', 'Programa o robô futebolista com blocos e marca golos!'],
+    milionario: ['🤑', 'Quem Quer Ser Tiko-Milionário?', 'Responde a perguntas de cultura geral TIC e usa as ajudas para ganhar o prémio!']
 };
 const desc = {
     keys: 'Lê o desafio e escolhe a resposta correta.',
+    keyhunt: 'Transcreve o texto no teclado do computador (ou toca nas teclas do ecrã). Nos primeiros níveis a tecla seguinte acende-se; depois tens de a procurar sozinho!',
     memory: 'Vira duas cartas de cada vez para encontrar os pares.',
     pairs: 'Seleciona um conceito e depois a sua definição.',
     safety: 'Escolhe a atitude mais segura para cada situação.',
     sequence: 'Observa o padrão e escolhe o elemento que falta.',
-    typing: 'Lê a pista (ou carrega em 🔊 para ouvir a palavra) e escreve-a corretamente.',
     wordsearch: 'Clica na primeira e na última letra de cada palavra (ou arrasta com o rato).',
     pixelart: 'Escolhe pintura livre para criar ou reproduzir modelo para copiar a imagem píxel a píxel.',
+    build: 'Puxa a fisga (ou usa os controlos) e derruba as estruturas para destruir todos os bugs. Nos níveis 4, 8, 12, 16, 20 e 24 constróis uma defesa de blocos para proteger o PC do Tiko dos vírus.',
+    galo: 'Tu jogas com ❌ e o Tiko Teko com ⭕. Faz três em linha! Vitória vale 2 pontos e empate 1: junta pontos para passar de nível.',
     truefalse: 'Decide se cada afirmação é verdadeira ou falsa.',
     maze: 'Usa as setas para levar o Tiko até à saída.',
     'internet-run': 'Move o Tiko com ← → (ou A / D) e salta com Espaço ou ↑. Podes saltar duas vezes no ar! Esmaga os vírus por cima, foge dos espinhos, recolhe moedas e resgata os 3 mini-bots até ao portal final.',
@@ -47,16 +76,93 @@ const desc = {
     files: 'Arrasta cada ficheiro para a pasta certa (ou toca no ficheiro e depois na pasta). Repara na extensão: é o que vem depois do ponto.',
     network: 'Toca nos passos pela ordem em que a mensagem viaja, ou liga cada equipamento à sua função.',
     virusrush: 'Setas ou A/D para andar, Espaço/↑/W para saltar. Encosta-te a uma parede e salta para saltar da parede. Morres e voltas logo: tenta outra vez!',
-    ergo: 'Escolhe as boas práticas para o teu corpo: postura, ecrã, luz e pausas. Em alguns níveis regulas o posto de trabalho e carregas em Verificar.'
+    ergo: 'Escolhe as boas práticas para o teu corpo: postura, ecrã, luz e pausas. Em alguns níveis regulas o posto de trabalho e carregas em Verificar.',
+    invasao: 'Carrega em PLAY e escreve a primeira letra de um bot para apontares a ele; continua até ao fim da palavra. Esc larga o bot. Não percas os escudos! Podes escrever sem acentos.',
+    cavaleiro: 'Setas ou A/D para andar, Espaço/↑/W para saltar, J/X/Z para atacar. Há poderes novos pelo caminho (pogo, dash, salto duplo). Chega à porta; nos níveis de chefe, derrota-o primeiro!',
+    golo: 'Toca nos blocos para montar o programa do robô e carrega em Executar. O robô empurra a bola ao andar e chuta-a com ⚽. Tens um número limite de blocos!',
+    milionario: 'Cada ronda tem 5 perguntas. Escolhe uma resposta e confirma. Tens 3 ajudas por ronda: 50:50, plateia e ligar ao Tiko. Se errares, tentas a ronda outra vez.'
 };
 
 let p = null, act = '', lvl = 1, g = {}, helper = '', mistakes = 0, achFilter = 'all';
 
-function makeId() { try { return 'tt-' + crypto.randomUUID() } catch { return 'tt-' + Math.random().toString(36).slice(2) + Date.now().toString(36) } }
+function makeId() { try { return 'tt-' + crypto.randomUUID() } catch (e) { return 'tt-' + Math.random().toString(36).slice(2) + Date.now().toString(36) } }
+function levelChoice(list, lvl) { if (!Array.isArray(list) || !list.length) return null; return list[(lvl - 1) % list.length]; }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
 function selectAvatar(button) { document.querySelectorAll('.avatar-choice').forEach(x => x.classList.toggle('selected', x === button)); $('selectedAvatar').value = button.dataset.avatar }
-function loadProfiles() { try { return JSON.parse(localStorage.getItem(PROFILE_INDEX) || '{}') } catch { return {} } }
+function loadProfiles() { try { return JSON.parse(localStorage.getItem(PROFILE_INDEX) || '{}') } catch (e) { return {} } }
+function getLanguage() { const stored = localStorage.getItem('tikoTekoLanguage') || 'pt'; return I18N[stored] ? stored : 'pt'; }
+function t(key) { const lang = getLanguage(); return (I18N[lang] && I18N[lang][key]) || (I18N.pt && I18N.pt[key]) || key }
+function setLanguage(lang) {
+    const next = I18N[lang] ? lang : 'pt';
+    localStorage.setItem('tikoTekoLanguage', next);
+    document.documentElement.lang = next === 'pt' ? 'pt-PT' : next === 'en' ? 'en-US' : next === 'es' ? 'es-ES' : 'fr-FR';
+    const select = $('languageSelect'); if (select) select.value = next;
+    const navHome = $('navHome'); if (navHome) navHome.textContent = t('home');
+    const navAch = $('navAch'); if (navAch) navAch.textContent = t('achievements');
+    const navAcc = $('accessibilityToggle'); if (navAcc) navAcc.textContent = t('accessibility');
+    const title = $('profileWelcome'); if (title) title.textContent = t('welcome');
+    const exploreBtn = $('exploreButton'); if (exploreBtn) exploreBtn.textContent = t('explore');
+    const gamesHeading = $('gamesHeader'); if (gamesHeading) gamesHeading.textContent = t('gamesHeader');
+    const levelLabel = $('levelLabel'); if (levelLabel) levelLabel.textContent = t('level');
+    const languageLabel = $('languageLabel'); if (languageLabel) languageLabel.textContent = '🌍 ' + t('languageLabel');
+    const ttsPlay = $('ttsPlay'); if (ttsPlay) ttsPlay.textContent = '🔊 ' + t('ttsPlay');
+    const ttsPause = $('ttsPause'); if (ttsPause) ttsPause.textContent = '⏸ ' + t('ttsPause');
+    const ttsStop = $('ttsStop'); if (ttsStop) ttsStop.textContent = '⏹ ' + t('ttsStop');
+    const rateLabel = $('ttsRateLabel'); if (rateLabel) rateLabel.textContent = t('ttsRate');
+    const voiceLabel = $('ttsVoiceLabel'); if (voiceLabel) voiceLabel.textContent = t('ttsVoice');
+    const voiceSelect = $('ttsVoice'); if (voiceSelect) {
+        const defaultOption = voiceSelect.querySelector('option[value=""]');
+        if (defaultOption) defaultOption.textContent = t('defaultVoice');
+    }
+    const increaseBtn = $('increaseTextBtn'); if (increaseBtn) increaseBtn.textContent = t('increaseText');
+    const decreaseBtn = $('decreaseTextBtn'); if (decreaseBtn) decreaseBtn.textContent = t('decreaseText');
+    const contrastBtn = $('contrastButton'); if (contrastBtn) contrastBtn.textContent = t('highContrast');
+    const motionBtn = $('motionButton'); if (motionBtn) motionBtn.textContent = t('reduceMotion');
+    const fontBtn = $('fontButton'); if (fontBtn) fontBtn.textContent = t('easyRead');
+    const resetBtn = $('resetAccessibilityBtn'); if (resetBtn) resetBtn.textContent = t('resetPreferences');
+    if (p) update();
+}
+let speechSynthesisState = { active: false, paused: false, rate: 1, voice: '' };
+function populateSpeechVoices() {
+    const select = $('ttsVoice'); if (!select || !('speechSynthesis' in window)) return;
+    const voices = window.speechSynthesis.getVoices();
+    const current = speechSynthesisState.voice || '';
+    select.innerHTML = '<option value="">Voz padrão</option>' + voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+    const found = voices.some(v => v.name === current);
+    select.value = found ? current : '';
+    speechSynthesisState.voice = found ? current : '';
+}
+function speakText(tText, force = false) {
+    if (!('speechSynthesis' in window)) return false;
+    if (force || !speechSynthesisState.active) {
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(tText);
+        const voices = window.speechSynthesis.getVoices();
+        utterance.lang = getLanguage() === 'pt' ? 'pt-PT' : getLanguage() === 'en' ? 'en-US' : getLanguage() === 'es' ? 'es-ES' : 'fr-FR';
+        utterance.rate = Number(speechSynthesisState.rate || 1);
+        if (speechSynthesisState.voice) {
+            const selected = voices.find(v => v.name === speechSynthesisState.voice);
+            if (selected) utterance.voice = selected;
+        }
+        utterance.onstart = () => { speechSynthesisState.active = true; speechSynthesisState.paused = false; const play = $('ttsPlay'); if (play) play.textContent = '⏸ ' + t('ttsPlay'); };
+        utterance.onend = () => { speechSynthesisState.active = false; const play = $('ttsPlay'); if (play) play.textContent = '🔊 ' + t('ttsPlay'); };
+        window.speechSynthesis.speak(utterance);
+        return true;
+    }
+    return true;
+}
+function toggleSpeech() {
+    if (!('speechSynthesis' in window)) { return; }
+    if (speechSynthesisState.paused) { window.speechSynthesis.resume(); speechSynthesisState.paused = false; const play = $('ttsPlay'); if (play) play.textContent = '⏸ ' + t('ttsPlay'); return; }
+    const feedbackEl = $('feedback'); const instructionsEl = $('instructions'); const titleEl = $('title');
+    const target = (feedbackEl && feedbackEl.textContent) || (instructionsEl && instructionsEl.textContent) || (titleEl && titleEl.textContent) || 'Tiko Teko';
+    speakText(target, true);
+}
+function pauseSpeech() { if (!('speechSynthesis' in window)) return; window.speechSynthesis.pause(); speechSynthesisState.paused = true; const play = $('ttsPlay'); if (play) play.textContent = '▶ ' + t('ttsPlay'); }
+function stopSpeech() { if (!('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); speechSynthesisState.active = false; speechSynthesisState.paused = false; const play = $('ttsPlay'); if (play) play.textContent = '🔊 ' + t('ttsPlay'); }
+function setSpeechRate(value) { speechSynthesisState.rate = Number(value || 1); if (speechSynthesisState.active) { const feedbackEl = $('feedback'); const instructionsEl = $('instructions'); const current = (feedbackEl && feedbackEl.textContent) || (instructionsEl && instructionsEl.textContent) || 'Tiko Teko'; speakText(current, true); } }
+function setSpeechVoice(value) { speechSynthesisState.voice = value || ''; if (speechSynthesisState.active) { const feedbackEl = $('feedback'); const instructionsEl = $('instructions'); const current = (feedbackEl && feedbackEl.textContent) || (instructionsEl && instructionsEl.textContent) || 'Tiko Teko'; speakText(current, true); } }
 
 /* ===== Perfil ===== */
 function normalizeProfile(x) {
@@ -70,15 +176,18 @@ function normalizeProfile(x) {
 function save() {
     sessionStorage.setItem(PROFILE, JSON.stringify(p));
     const profiles = loadProfiles(); profiles[p.name.toLocaleLowerCase('pt-PT') + '|' + (p.avatar || '🤖')] = p;
-    try { localStorage.setItem(PROFILE_INDEX, JSON.stringify(profiles)) } catch { }
+    try { localStorage.setItem(PROFILE_INDEX, JSON.stringify(profiles)) } catch (e) { }
     update();
 }
 async function init() {
-    try { p = JSON.parse(sessionStorage.getItem(PROFILE) || 'null') } catch { p = null }
-    try { localStorage.removeItem('tikoTekoLocalRankingV2') } catch { }
+    try { p = JSON.parse(sessionStorage.getItem(PROFILE) || 'null') } catch (e) { p = null }
+    try { localStorage.removeItem('tikoTekoLocalRankingV2') } catch (e) { }
     document.querySelectorAll('.avatar-choice').forEach(b => b.addEventListener('click', () => selectAvatar(b)));
+    setLanguage(getLanguage());
+    if ('speechSynthesis' in window) { populateSpeechVoices(); if (window.speechSynthesis.onvoiceschanged !== undefined) window.speechSynthesis.onvoiceschanged = populateSpeechVoices; }
     if (p) { normalizeProfile(p); checkAchievements(true); show('home'); update() } else show('profile');
-    $('profileForm').onsubmit = e => {
+    const profileForm = $('profileForm');
+    if (profileForm) profileForm.onsubmit = e => {
         e.preventDefault();
         const nickname = $('name').value.trim(), avatar = $('selectedAvatar').value || '🤖';
         if (nickname.length < 2 || nickname.length > 18) return;
@@ -86,16 +195,16 @@ async function init() {
         p = profiles[key] || { id: makeId(), name: nickname, avatar };
         p.name = nickname; p.avatar = avatar; normalizeProfile(p); checkAchievements(true); save(); dashboard();
     };
-    $('level').onchange = () => { lvl = +$('level').value; start() };
-    $('chatForm').onsubmit = e => { e.preventDefault(); chatAsk($('chatInput').value) };
-    $('copyrightYear').textContent = new Date().getFullYear();
+    const levelSelect = $('level'); if (levelSelect) levelSelect.onchange = () => { lvl = +levelSelect.value; start() };
+    const chatForm = $('chatForm'); if (chatForm) chatForm.onsubmit = e => { e.preventDefault(); const input = $('chatInput'); chatAsk(input ? input.value : '') };
+    const copyrightYear = $('copyrightYear'); if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
     // Teclado: um único ouvinte para o labirinto e a Danger Zone
     ['keydown', 'keyup'].forEach(type => document.addEventListener(type, e => {
         const down = type === 'keydown';
         if ($('activity').classList.contains('hidden')) return;
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
         if (act === 'maze' && down) { const d = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', W: 'up', s: 'down', S: 'down', a: 'left', A: 'left', d: 'right', D: 'right' }[e.key]; if (d) { e.preventDefault(); move(d) } }
-        if ((act === 'internet-run' || act === 'virusrush') && window._dzKey) window._dzKey(e, down);
+        if ((act === 'internet-run' || act === 'virusrush' || act === 'cavaleiro') && window._dzKey) window._dzKey(e, down);
     }));
     loadAccessibility();
 }
@@ -105,7 +214,7 @@ function dashboard() { stopRunner(); if (!p) { show('profile'); return } show('h
 function changeProfile() { stopRunner(); sessionStorage.removeItem(PROFILE); p = null; $('name').value = ''; show('profile') }
 
 /* ===== Conquistas ===== */
-const TITLES = [[0, 'Explorador Curioso', '🌱'], [30, 'Aprendiz Digital', '🧩'], [100, 'Ajudante TIC', '🛠️'], [220, 'Craque do Teclado', '⌨️'], [400, 'Mestre Digital', '🎓'], [700, 'Herói da Internet', '🦸'], [1000, 'Lenda do Tiko Teko', '👑']];
+const TITLES = [[0, 'Explorador Curioso', '🌱'], [30, 'Aprendiz Digital', '🧩'], [100, 'Ajudante TIC', '🛠️'], [220, 'Craque do Teclado', '⌨️'], [400, 'Mestre Digital', '🎓'], [700, 'Herói da Internet', '🦸'], [1000, 'Lenda do Tiko Teko', '👑'], [1600, 'Super Robô', '🤖'], [2400, 'Lenda dos Robôs', '🚀'], [3600, 'Mestre Supremo', '🏆']];
 function dayKey(d = new Date()) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }
 function totalDone() { return Object.keys(p.completed).length }
 function doneIn(id) { return Object.keys(p.completed).filter(k => k.startsWith(id + '-')).length }
@@ -120,11 +229,11 @@ function shortName(id) { return A[id][1].split(' — ')[0] }
 function achievementList() {
     const L = [], add = (cat, id, icon, name, desc, goal, val) => L.push({ cat, id, icon, name, desc, goal, val });
     [[1, '🚀', 'Primeiros Passos', 'Conclui o teu primeiro nível.'], [5, '🔥', 'Em Aquecimento', 'Conclui 5 níveis.'], [15, '⚡', 'Imparável', 'Conclui 15 níveis.'],
-    [60, '🌟', 'Um Quarto da Aventura', 'Conclui 60 níveis.'], [120, '🏅', 'Meio Caminho Andado', 'Conclui 120 níveis.'], [180, '💎', 'Quase Lá!', 'Conclui 180 níveis.'], [240, '👑', 'Lenda Tiko Teko', 'Conclui os 240 níveis!']]
+    [60, '🌟', 'Um Quarto da Aventura', 'Conclui 60 níveis.'], [120, '🏅', 'Meio Caminho Andado', 'Conclui 120 níveis.'], [180, '💎', 'Quase Lá!', 'Conclui 180 níveis.'], [240, '👑', 'Lenda Tiko Teko', 'Conclui 240 níveis!'], [288, '🤖', 'Lenda dos Robôs', 'Conclui 288 níveis!'], [TOTAL_LEVELS, '🏆', 'Mestre Supremo', 'Conclui todos os níveis dos jogos e das atividades!']]
         .forEach(([n, i, nm, d]) => add('Aventura', 'lv' + n, i, nm, d, n, totalDone));
-    GAME_IDS.forEach(id => add('Mestre dos Jogos', 'master-' + id, A[id][0], 'Mestre: ' + shortName(id), 'Conclui os 12 níveis de ' + shortName(id) + '.', 12, () => doneIn(id)));
-    add('Mestre dos Jogos', 'office', '🏢', 'Mestre do Escritório', 'Torna-te Mestre do Word Explorer, do Excel Detetive, do PowerPoint Studio e de Ficheiros e Pastas.', OFFICE_IDS.length, () => OFFICE_IDS.filter(id => doneIn(id) === 12).length);
-    [[3, '🧭', 'Curioso', 'Experimenta 3 jogos diferentes.'], [6, '🗺️', 'Explorador', 'Conclui níveis em 6 jogos diferentes.'], [11, '🌍', 'Grande Explorador', 'Conclui níveis em 11 jogos diferentes.'], [20, '🧑‍🚀', 'Aventureiro Completo', 'Conclui níveis nos 20 jogos.']]
+    GAME_IDS.forEach(id => add('Mestre dos Jogos', 'master-' + id, A[id][0], 'Mestre: ' + shortName(id), 'Conclui os ' + levelsOf(id) + ' níveis de ' + shortName(id) + '.', levelsOf(id), () => doneIn(id)));
+    add('Mestre dos Jogos', 'office', '🏢', 'Mestre do Escritório', 'Torna-te Mestre do Word Explorer, do Excel Detetive, do PowerPoint Studio e de Ficheiros e Pastas.', OFFICE_IDS.length, () => OFFICE_IDS.filter(id => doneIn(id) === levelsOf(id)).length);
+    [[3, '🧭', 'Curioso', 'Experimenta 3 jogos diferentes.'], [6, '🗺️', 'Explorador', 'Conclui níveis em 6 jogos diferentes.'], [11, '🌍', 'Grande Explorador', 'Conclui níveis em 11 jogos diferentes.'], [20, '🧑‍🚀', 'Aventureiro Completo', 'Conclui níveis em 20 jogos diferentes.'], [24, '🚀', 'Aventureiro Supremo', 'Conclui níveis em 24 jogos ou atividades diferentes.'], [TOTAL_GAMES, '🏅', 'Aventureiro Total', 'Conclui níveis em todos os jogos e atividades.']]
         .forEach(([n, i, nm, d]) => add('Exploração', 'ex' + n, i, nm, d, n, gamesStarted));
     [[2, '📅', 'Voltaste!', 'Joga 2 dias seguidos.'], [3, '🔥', 'Três em Linha', 'Joga 3 dias seguidos.'], [5, '⚡', 'Rotina de Campeão', 'Joga 5 dias seguidos.'], [7, '🏆', 'Semana Perfeita', 'Joga 7 dias seguidos.']]
         .forEach(([n, i, nm, d]) => add('Hábitos', 'st' + n, i, nm, d, n, bestStreak));
@@ -132,18 +241,25 @@ function achievementList() {
     add('Hábitos', 'mi5', '🎖️', 'Missões em Série', 'Completa 5 missões do dia.', 5, () => p.missions || 0);
     [[1, '✨', 'Sem Falhas', 'Conclui um nível sem errar.'], [10, '🎯', 'Mira Certeira', 'Conclui 10 níveis sem errar.'], [30, '💫', 'Precisão Total', 'Conclui 30 níveis sem errar.']]
         .forEach(([n, i, nm, d]) => add('Perícia', 'fl' + n, i, nm, d, n, () => p.flawless || 0));
-    [[3, '🤖', 'Amigo dos Bots', 'Resgata 3 mini-bots na Danger Zone.'], [12, '🦸', 'Resgatador', 'Resgata 12 mini-bots.'], [36, '🚀', 'Salvador de Bots', 'Resgata os 36 mini-bots!']]
+    [[3, '🤖', 'Amigo dos Bots', 'Resgata 3 mini-bots na Danger Zone.'], [12, '🦸', 'Resgatador', 'Resgata 12 mini-bots.'], [36, '🚀', 'Salvador de Bots', 'Resgata 36 mini-bots.'], [72, '🌟', 'Super Salvador', 'Resgata os 72 mini-bots!']]
         .forEach(([n, i, nm, d]) => add('Danger Zone', 'bot' + n, i, nm, d, n, botsTotal));
     [[50, '🪙', 'Caçador de Moedas', 'Recolhe 50 moedas na Danger Zone.'], [150, '💰', 'Tesouro Digital', 'Recolhe 150 moedas.'], [300, '👑', 'Rei das Moedas', 'Recolhe 300 moedas.']]
         .forEach(([n, i, nm, d]) => add('Danger Zone', 'coin' + n, i, nm, d, n, coinsTotal));
     [[1, '🛡️', 'Intocável', 'Termina uma missão da Danger Zone sem perder corações.'], [6, '🌈', 'Corrida Perfeita', 'Termina 6 missões sem perder corações.']]
         .forEach(([n, i, nm, d]) => add('Danger Zone', 'nh' + n, i, nm, d, n, () => p.noHit || 0));
+    [[50, '⌨️', 'Dedos de Robô', 'Destrói 50 bots com palavras na Invasão dos Bots.'], [200, '🛸', 'Digitador Supremo', 'Destrói 200 bots na Invasão dos Bots.']]
+        .forEach(([n, i, nm, d]) => add('Robôs', 'words' + n, i, nm, d, n, () => p.words || 0));
+    [[25, '🐞', 'Caçador de Bugs', 'Derrota 25 bugs nas Cavernas.'], [100, '🗡️', 'Cavaleiro Lendário', 'Derrota 100 bugs nas Cavernas.']]
+        .forEach(([n, i, nm, d]) => add('Robôs', 'bugs' + n, i, nm, d, n, () => p.bugs || 0));
+    add('Robôs', 'loop3', '🧠', 'Programador de Golos', 'Marca 3 golos usando ciclos (🔁).', 3, () => p.loopGoals || 0);
+    add('Robôs', 'nohelp3', '🎤', 'Sem Ajudas', 'Vence 3 rondas do Milionário sem usar ajudas.', 3, () => p.noHelp || 0);
+    add('Robôs', 'robots', '🤖', 'Mestre dos Robôs', 'Torna-te Mestre dos 4 jogos de robôs.', ROBOT_IDS.length, () => ROBOT_IDS.filter(id => doneIn(id) === levelsOf(id)).length);
     return L;
 }
 /* ===== Prémios: mascotes e molduras ===== */
 const BASE_AVATARS = [['🤖', 'Robô'], ['🦊', 'Raposa'], ['🐼', 'Panda'], ['🐸', 'Sapo'], ['🦄', 'Unicórnio'], ['🐯', 'Tigre'], ['🐙', 'Polvo'], ['🐧', 'Pinguim']];
-const MASCOTS = { keys: ['🐱', 'Gato Teclista'], memory: ['🐘', 'Elefante Memória'], pairs: ['🦦', 'Lontra Parceira'], safety: ['🦁', 'Leão Protetor'], sequence: ['🐍', 'Cobra das Sequências'], typing: ['🦉', 'Coruja Soletra'], wordsearch: ['🦅', 'Águia Caçadora'], pixelart: ['🦋', 'Borboleta Pixel'], truefalse: ['🐺', 'Lobo Verdadeiro'], maze: ['🐭', 'Rato do Labirinto'], 'internet-run': ['🚀', 'Foguetão Danger Zone'], workshop: ['🦫', 'Castor Construtor'], search: ['🕵️', 'Detetive Secreto'], word: ['🦢', 'Cisne Word'], excel: ['🐊', 'Crocodilo Excel'], ppt: ['🦩', 'Flamingo Studio'], files: ['🐿️', 'Esquilo Arquivista'], network: ['🐝', 'Abelha da Rede'], virusrush: ['🦖', 'Dino Anti-Vírus'], ergo: ['🦒', 'Girafa Postura'] };
-const FRAMES = { bronze: ['Bronze', 'lv5'], prata: ['Prata', 'st3'], ouro: ['Ouro', 'fl10'], neon: ['Neon', 'bot3'], fogo: ['Fogo', 'st7'], arcoiris: ['Arco-íris', 'nh6'], diamante: ['Diamante', 'lv240'] };
+const MASCOTS = { keyhunt: ['🐹', 'Hamster Teclista'], build: ['🐻', 'Urso Construtor'], galo: ['🦥', 'Preguiça Estratega'], keys: ['🐱', 'Gato Teclista'], memory: ['🐘', 'Elefante Memória'], pairs: ['🦦', 'Lontra Parceira'], safety: ['🦁', 'Leão Protetor'], sequence: ['🐍', 'Cobra das Sequências'], wordsearch: ['🦅', 'Águia Caçadora'], pixelart: ['🦋', 'Borboleta Pixel'], truefalse: ['🐺', 'Lobo Verdadeiro'], maze: ['🐭', 'Rato do Labirinto'], 'internet-run': ['🚀', 'Foguetão Danger Zone'], workshop: ['🦫', 'Castor Construtor'], search: ['🕵️', 'Detetive Secreto'], word: ['🦢', 'Cisne Word'], excel: ['🐊', 'Crocodilo Excel'], ppt: ['🦩', 'Flamingo Studio'], files: ['🐿️', 'Esquilo Arquivista'], network: ['🐝', 'Abelha da Rede'], virusrush: ['🦖', 'Dino Anti-Vírus'], ergo: ['🦒', 'Girafa Postura'], invasao: ['🛸', 'Piloto Estelar'], cavaleiro: ['🦇', 'Morcego Cavaleiro'], golo: ['🦓', 'Zebra Craque'], milionario: ['🦜', 'Papagaio Milionário'] };
+const FRAMES = { bronze: ['Bronze', 'lv5'], prata: ['Prata', 'st3'], ouro: ['Ouro', 'fl10'], neon: ['Neon', 'bot3'], fogo: ['Fogo', 'st7'], arcoiris: ['Arco-íris', 'nh6'], diamante: ['Diamante', 'lv240'], robo: ['Robô', 'robots'] };
 function rewardFor(achId) {
     if (achId.startsWith('master-')) { const m = MASCOTS[achId.slice(7)]; if (m) return { kind: 'mascot', icon: m[0], name: m[1], text: 'Mascote ' + m[0] + ' ' + m[1] } }
     for (const k in FRAMES) if (FRAMES[k][1] === achId) return { kind: 'frame', key: k, name: FRAMES[k][0], text: 'Moldura ' + FRAMES[k][0] };
@@ -158,7 +274,7 @@ function isUnlocked(a) { return !!p.ach[a.id] }
 function checkAchievements(silent) {
     p.ach = p.ach || {}; const fresh = [];
     achievementList().forEach(a => { if (!p.ach[a.id] && a.val() >= a.goal) { p.ach[a.id] = dayKey(); fresh.push(a) } });
-    if (fresh.length) { try { sessionStorage.setItem(PROFILE, JSON.stringify(p)) } catch { } if (!silent) fresh.forEach((a, i) => setTimeout(() => toast(a), 900 + i * 1700)) }
+    if (fresh.length) { try { sessionStorage.setItem(PROFILE, JSON.stringify(p)) } catch (e) { } if (!silent) fresh.forEach((a, i) => setTimeout(() => toast(a), 900 + i * 1700)) }
     return fresh;
 }
 function toast(a) {
@@ -222,19 +338,84 @@ function renderAchievements() {
 }
 
 /* ===== Ecrã inicial e navegação ===== */
-function update() { if (!p) return; $('welcome').textContent = p.name; $('homeAvatar').innerHTML = avatarHTML(lookAvatar(), lookFrame()); $('gamesCount').textContent = TOTAL_GAMES + ' jogos · ' + (TOTAL * TOTAL_GAMES) + ' níveis'; $('points').textContent = p.points || 0; $('completed').textContent = totalDone() + '/' + (TOTAL * TOTAL_GAMES); renderHomeAch(); drawGames() }
-function drawGames() { $('games').innerHTML = GAME_IDS.map(id => { const n = doneIn(id); return `<button class="gamecard ${id === 'pixelart' ? 'special' : ''} ${NEW_IDS.includes(id) ? 'is-new' : ''}" onclick="openGame('${id}')">${id === 'pixelart' ? '<span class="ribbon">✦ ESPECIAL</span>' : NEW_IDS.includes(id) ? '<span class="ribbon new">✦ NOVO</span>' : ''}<span class="gicon">${A[id][0]}</span><h3>${A[id][1]}</h3><p>${A[id][2]}</p><div class="gprogress" aria-label="${n} de 12 níveis concluídos"><span style="width:${n / 12 * 100}%"></span></div><strong>${n}/12 níveis · ${n === 12 ? '🏅 Mestre!' : id === 'pixelart' ? 'Criar →' : 'Jogar →'}</strong></button>` }).join('') }
-function openGame(id) { stopRunner(); act = id; lvl = 1; $('icon').textContent = A[id][0]; $('title').textContent = A[id][1]; $('desc').textContent = A[id][2]; $('eyebrow').textContent = id === 'pixelart' ? '✦ ATIVIDADE ESPECIAL' : OFFICE_IDS.includes(id) ? 'ESCRITÓRIO TIC' : 'DESAFIO TIC'; $('level').innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">Nível ${i + 1}${p.completed[id + '-' + (i + 1)] ? ' ✓' : ''}</option>`).join(''); show('activity'); start() }
-function start() { stopRunner(); g = {}; mistakes = 0; if (document.activeElement && document.activeElement.tagName === 'SELECT') document.activeElement.blur(); $('level').value = lvl; $('levelText').textContent = `${lvl} de 12`; $('progress').style.width = (lvl / 12 * 100) + '%'; $('instructions').textContent = desc[act]; $('feedback').textContent = ''; $('feedback').className = ''; $('prev').disabled = lvl === 1; $('next').textContent = lvl === 12 ? 'Voltar aos jogos' : 'Seguinte →'; ({ keys: gameKeys, memory: gameMemory, pairs: gamePairs, safety: gameSafety, sequence: gameSequence, typing: gameTyping, wordsearch: gameWords, pixelart: gamePixel, truefalse: gameTF, maze: gameMaze, 'internet-run': gameInternetRun, workshop: gameWorkshop, search: gameSearch, word: gameWord, excel: gameExcel, ppt: gamePpt, files: gameFiles, network: gameNetwork, virusrush: gameVirusRush, ergo: gameErgo })[act]() }
-function feedback(t, err = false, count = true) { $('feedback').textContent = t; $('feedback').className = err ? 'error' : ''; helper = t; if (err && count) mistakes++ }
-function finish(t = 'Muito bem! Nível concluído! ⭐') {
-    if (g.finished) return; g.finished = true;
-    const k = act + '-' + lvl, fresh = !p.completed[k]; let extra = '';
-    if (fresh) { p.completed[k] = true; p.points = totalDone() * 10; if (mistakes === 0) { p.flawless = (p.flawless || 0) + 1; extra = ' ✨ Sem erros!' } const o = $('level').querySelector(`option[value="${lvl}"]`); if (o) o.textContent = `Nível ${lvl} ✓` }
-    recordActivity(); save(); checkAchievements(false);
-    $('next').textContent = lvl === 12 ? 'Voltar aos jogos' : 'Seguinte →'; feedback(t + extra);
+function update() {
+    if (!p) return;
+    const welcome = $('welcome'); if (welcome) welcome.textContent = p.name;
+    const homeAvatar = $('homeAvatar'); if (homeAvatar) homeAvatar.innerHTML = avatarHTML(lookAvatar(), lookFrame());
+    const gamesCount = $('gamesCount'); if (gamesCount) gamesCount.textContent = GAME_CATEGORY_MAP.games.length + ' jogos · ' + GAME_CATEGORY_MAP.activities.length + ' atividades · ' + TOTAL_LEVELS + ' níveis';
+    const points = $('points'); if (points) points.textContent = p.points || 0;
+    const completed = $('completed'); if (completed) completed.textContent = totalDone() + '/' + TOTAL_LEVELS;
+    renderHomeAch(); drawGames();
 }
-function changeLevel(n) { if (n === 1 && lvl === 12) { dashboard(); return } if (lvl + n < 1 || lvl + n > 12) return; lvl += n; start() }
+function drawGames() {
+    const gamesRoot = $('games'); if (!gamesRoot) return;
+    const groups = [
+        { key: 'games', title: t('categoryGames'), ids: GAME_CATEGORY_MAP.games },
+        { key: 'activities', title: t('categoryActivities'), ids: GAME_CATEGORY_MAP.activities }
+    ];
+    gamesRoot.innerHTML = groups.map(({ title, ids }) => `
+        <div class="category-block">
+            <h3 class="category-title">${title}</h3>
+            <div class="games-grid">${ids.map(id => {
+        const n = doneIn(id);
+        return `<button class="gamecard ${id === 'pixelart' ? 'special' : ''} ${NEW_IDS.includes(id) ? 'is-new' : ''}" onclick="openGame('${id}')">${id === 'pixelart' ? '<span class="ribbon">✦ ESPECIAL</span>' : NEW_IDS.includes(id) ? '<span class="ribbon new">✦ NOVO</span>' : ''}<span class="gicon">${A[id][0]}</span><h3>${A[id][1]}</h3><p>${A[id][2]}</p><div class="gprogress" aria-label="${n} de ${levelsOf(id)} níveis concluídos"><span style="width:${Math.min(100, (n / levelsOf(id)) * 100)}%"></span></div><strong>${n}/${levelsOf(id)} níveis · ${n >= levelsOf(id) ? '🏅 Mestre!' : id === 'pixelart' ? 'Criar →' : 'Jogar →'}</strong></button>`;
+    }).join('')}</div>
+        </div>
+    `).join('');
+}
+function openGame(id) {
+    if (!p) return;
+    stopRunner(); act = id; lvl = 1;
+    const icon = $('icon'); if (icon) icon.textContent = A[id][0];
+    const title = $('title'); if (title) title.textContent = A[id][1];
+    const descEl = $('desc'); if (descEl) descEl.textContent = A[id][2];
+    const eyebrow = $('eyebrow'); if (eyebrow) eyebrow.textContent = id === 'pixelart' ? '✦ ATIVIDADE ESPECIAL' : OFFICE_IDS.includes(id) ? 'ESCRITÓRIO TIC' : 'DESAFIO TIC';
+    const level = $('level'); if (level) level.innerHTML = Array.from({ length: levelsOf(id) }, (_, i) => `<option value="${i + 1}">Nível ${i + 1}${p.completed[id + '-' + (i + 1)] ? ' ✓' : ''}</option>`).join('');
+    show('activity'); start();
+}
+function start() {
+    stopRunner(); g = {}; mistakes = 0; if (document.activeElement && document.activeElement.tagName === 'SELECT') document.activeElement.blur();
+    const level = $('level'); const levelText = $('levelText'); const progress = $('progress'); const instructions = $('instructions'); const feedback = $('feedback'); const prev = $('prev'); const next = $('next');
+    if (level) {
+        level.value = String(lvl);
+        if (!level.dataset.bound) {
+            level.addEventListener('change', () => { lvl = Number(level.value); start(); });
+            level.dataset.bound = 'true';
+        }
+    }
+    if (levelText) levelText.textContent = `${lvl} de ${levelsOf(act)}`;
+    if (progress) progress.style.width = (lvl / levelsOf(act) * 100) + '%';
+    if (instructions) instructions.textContent = desc[act];
+    if (feedback) { feedback.textContent = ''; feedback.className = ''; }
+    if (prev) prev.disabled = lvl === 1;
+    if (next) next.textContent = lvl >= levelsOf(act) ? 'Voltar aos jogos' : 'Seguinte →';
+    ({ keys: gameKeys, keyhunt: gameKeyHunt, memory: gameMemory, pairs: gamePairs, safety: gameSafety, sequence: gameSequence, wordsearch: gameWords, pixelart: gamePixel, build: gameBuild, galo: gameGalo, truefalse: gameTF, maze: gameMaze, 'internet-run': gameInternetRun, workshop: gameWorkshop, search: gameSearch, word: gameWord, excel: gameExcel, ppt: gamePpt, files: gameFiles, network: gameNetwork, virusrush: gameVirusRush, ergo: gameErgo, invasao: gameInvasao, cavaleiro: gameCavaleiro, golo: gameGolo, milionario: gameMilionario })[act]()
+}
+function feedback(t, err = false, count = true) {
+    const el = $('feedback'); if (!el) return;
+    el.textContent = t; el.className = err ? 'error' : ''; helper = t; if (err && count) mistakes++
+}
+function finish(message = 'Muito bem! Nível concluído! ⭐') {
+    if (g && g.finished) return; if (g) g.finished = true;
+    const k = act + '-' + lvl, fresh = !p.completed[k]; let extra = '';
+    if (fresh) { p.completed[k] = true; p.points = totalDone() * 10; if (mistakes === 0) { p.flawless = (p.flawless || 0) + 1; extra = ' ✨ Sem erros!' } const level = $('level'); const o = level ? level.querySelector(`option[value="${lvl}"]`) : null; if (o) o.textContent = `Nível ${lvl} ✓` }
+    recordActivity(); save(); checkAchievements(false);
+    const next = $('next'); if (next) next.textContent = lvl >= levelsOf(act) ? 'Voltar aos jogos' : 'Seguinte →';
+    const continueText = ' ' + t('clickNext');
+    feedback((message + extra + continueText).toUpperCase());
+    if (next) {
+        next.classList.add('cta-ready');
+        next.focus();
+    }
+    if (lvl >= levelsOf(act)) {
+        const completed = document.createElement('div');
+        completed.className = 'completion-panel';
+        completed.innerHTML = `<h2>${esc(t('completed'))}</h2><p>${esc(t('congrats'))} 🎉</p><p>${esc(t('allDone'))}</p><p>${esc(t('proud'))}</p><div class="completion-actions"><button class="primary" onclick="dashboard()">${esc(t('returnGames'))}</button><button onclick="openGame('${act}')">${esc(t('replay'))}</button></div>`;
+        const box = $('game'); if (box) box.appendChild(completed);
+        if (next) next.textContent = t('returnGames');
+    }
+}
+function changeLevel(n) { if (n === 1 && lvl >= levelsOf(act)) { dashboard(); return } if (lvl + n < 1 || lvl + n > levelsOf(act)) return; lvl += n; start() }
 /* ===== Dados dos jogos (mantidos) ===== */
 const keys = [['Que tecla cria um espaço?', ['Enter', 'Espaço', 'Shift', 'Esc'], 1], ['Que tecla apaga à esquerda?', ['Backspace', 'Caps Lock', 'Tab', 'Alt'], 0], ['Que tecla confirma uma ação?', ['Esc', 'Ctrl', 'Enter', 'Alt'], 2], ['Que tecla ativa maiúsculas?', ['Tab', 'Caps Lock', 'Delete', 'F1'], 1], ['Que tecla costuma cancelar uma ação?', ['Esc', 'Espaço', 'Enter', 'Shift'], 0], ['Que tecla apaga à direita?', ['Delete', 'Backspace', 'Tab', 'Caps Lock'], 0], ['Que tecla ajuda a escrever símbolos superiores?', ['Shift', 'Esc', 'Enter', 'Num Lock'], 0], ['Que tecla avança para o campo seguinte?', ['Tab', 'Delete', 'Esc', 'F2'], 0], ['Que combinação copia?', ['Ctrl+V', 'Ctrl+C', 'Ctrl+X', 'Ctrl+Z'], 1], ['Que combinação cola?', ['Ctrl+Z', 'Ctrl+S', 'Ctrl+V', 'Ctrl+A'], 2], ['Que combinação desfaz uma ação?', ['Ctrl+P', 'Ctrl+Z', 'Ctrl+C', 'Ctrl+F'], 1], ['Que combinação seleciona tudo?', ['Ctrl+A', 'Ctrl+X', 'Ctrl+N', 'Ctrl+V'], 0]];
 const safety = [['Uma pessoa desconhecida pede a tua palavra-passe.', ['Enviar', 'Não partilhar e avisar um adulto', 'Enviar o endereço'], 1], ['Um site pede dados pessoais sem explicar porquê.', ['Preencher tudo', 'Parar e pedir ajuda', 'Inventar dados'], 1], ['Alguém conhecido apenas online pede para te encontrar.', ['Ir sozinho', 'Pedir dinheiro', 'Não ir e falar com um adulto'], 2], ['Encontras uma foto embaraçosa de um colega.', ['Partilhar', 'Não partilhar e pedir ajuda', 'Publicar anonimamente'], 1], ['Recebes um anexo inesperado.', ['Abrir', 'Reencaminhar', 'Não abrir e confirmar'], 2], ['Uma palavra-passe segura deve ser…', ['123456', 'Difícil de adivinhar e privada', 'Igual para todos'], 1], ['Há insultos repetidos num chat.', ['Guardar segredo', 'Insultar também', 'Guardar provas e pedir ajuda'], 2], ['Uma aplicação pede acesso desnecessário ao microfone.', ['Aceitar sempre', 'Verificar e pedir ajuda', 'Dar acesso a tudo'], 1], ['Vês uma notícia surpreendente.', ['Partilhar logo', 'Verificar fontes', 'Acreditar na imagem'], 1], ['É seguro publicar a morada de casa?', ['Sim', 'Com emojis', 'Não, é privada'], 2], ['Alguém usa a tua conta sem autorização.', ['Mudar palavra-passe e pedir ajuda', 'Deixar ficar', 'Partilhar a palavra-passe'], 0], ['Um site pede instalar um ficheiro desconhecido para ganhar um prémio.', ['Instalar', 'Não instalar e pedir ajuda', 'Desativar segurança'], 1]];
@@ -253,7 +434,19 @@ const pixel = [
     ['Impressora', ['...CCCC...', '...CWWC...', '...CCCC...', '..BBBBBB..', '..BGGGGB..', '..BGGGGB..', '..BBBBBB..', '...BYYB...', '...BBBB...', '..........']],
     ['Portátil', ['..BBBBBB..', '..BCCCCB..', '..BCCCCB..', '..BBBBBB..', '...BBBB...', '..BBBBBB..', '.BBBBBBBB.', '..........', '..........', '..........']],
     ['Wi-Fi', ['....C.....', '...C.C....', '..C...C...', '..........', '...BBBB...', '..B....B..', '.B..YY..B.', '....YY....', '....YY....', '..........']],
-    ['Escudo digital', ['....BBBB..', '...BCCCCB.', '..BCLLLCB.', '..BCLLLCB.', '...BCLCB..', '....BCB...', '.....B....', '..........', '..........', '..........']]
+    ['Escudo digital', ['....BBBB..', '...BCCCCB.', '..BCLLLCB.', '..BCLLLCB.', '...BCLCB..', '....BCB...', '.....B....', '..........', '..........', '..........']],
+    ['Robô Tiko', ['....YY....', '....BB....', '..BBBBBB..', '..BCCCCB..', '..BCBBCB..', '..BCCCCB..', '..BBBBBB..', '.BB.GG.BB.', '.B..GG..B.', '....BB....']],
+    ['Nuvem', ['..........', '....BBB...', '..BBCCCBB.', '.BCCCCCCCB', '.BCCCCCCCB', '..BBBBBBB.', '..........', '..........', '..........', '..........']],
+    ['Pen USB', ['..........', '...BBBB...', '...BGGB...', '...BGGB...', '...BGGB...', '..BBBBBB..', '..BCCCCB..', '..BCCCCB..', '..BCCCCB..', '..BBBBBB..']],
+    ['Bateria', ['...BBBB...', '..BBBBBB..', '..BLLLLB..', '..BLLLLB..', '..BLLLLB..', '..BYYYYB..', '..BYYYYB..', '..BBBBBB..', '..........', '..........']],
+    ['Ideia', ['...YYYY...', '..YYYYYY..', '.YYYWWYYY.', '.YYYWYYYY.', '.YYYYYYYY.', '..YYYYYY..', '...BGGB...', '...BGGB...', '....BB....', '..........']],
+    ['Telemóvel', ['..BBBBBB..', '..BCCCCB..', '..BCCCCB..', '..BCCCCB..', '..BCCCCB..', '..BCCCCB..', '..BCCCCB..', '..BBBBBB..', '..BBYYBB..', '..BBBBBB..']],
+    ['Coração', ['..........', '.RR....RR.', 'RRRR..RRRR', 'RRRRRRRRRR', 'RRRRRRRRRR', '.RRRRRRRR.', '..RRRRRR..', '...RRRR...', '....RR....', '..........']],
+    ['Foguetão', ['....RR....', '...RRRR...', '...RWWR...', '...RCCR...', '...RWWR...', '..RRRRRR..', '..R.GG.R..', '....YY....', '...YOOY...', '....OO....']],
+    ['Auscultadores', ['..BBBBBB..', '.B......B.', 'B........B', 'B........B', 'BPP....PPB', 'BPP....PPB', 'BPP....PPB', '.BB....BB.', '..........', '..........']],
+    ['Carinha feliz', ['..BBBBBB..', '.BYYYYYYB.', 'BYYBYYBYYB', 'BYYBYYBYYB', 'BYYYYYYYYB', 'BYBYYYYBYB', 'BYYBBBBYYB', '.BYYYYYYB.', '..BBBBBB..', '..........']],
+    ['Planeta', ['....BBB...', '..BBCCCB..', '.BCCLLCCB.', 'BCCLLLCCCB', 'BCCCLLCCCB', 'BCCCCCCLCB', '.BCCCCCCB.', '..BBCCBB..', '....BBB...', '..........']],
+    ['Câmara', ['..........', '...BBBB...', 'BBBBBBBBBB', 'BGGGGGGGGB', 'BGGBBBBGGB', 'BGGBCCBGGB', 'BGGBCCBGGB', 'BGGBBBBGGB', 'BBBBBBBBBB', '..........']]
 ];
 const colors = { '.': ['Borracha', '#fff'], 'B': ['Roxo escuro', '#343354'], 'G': ['Cinzento', '#9aa0b3'], 'C': ['Azul', '#56c7e8'], 'Y': ['Amarelo', '#ffd166'], 'R': ['Vermelho', '#ff6b6b'], 'P': ['Roxo', '#9c7af5'], 'O': ['Laranja', '#ff9f43'], 'L': ['Verde', '#6dd5a5'], 'W': ['Branco', '#fff'] };
 /* ===== Quizzes (Teclas, Segurança, V/F) ===== */
@@ -268,7 +461,9 @@ function quiz(q, opts, ans) {
 
 /* ===== Liga os Pares ===== */
 function gamePairs() {
-    const n = Math.min(pairData.length, 2 + lvl), off = (lvl * 2) % pairData.length;
+    const levelIndex = (lvl - 1) % pairData.length;
+    const n = Math.min(pairData.length, 2 + Math.min(lvl, 12));
+    const off = (levelIndex * 2 + lvl) % pairData.length;
     const items = pairData.slice(off).concat(pairData.slice(0, off)).slice(0, n);
     const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
     const left = shuffle(items.map((x, i) => ({ t: x[0], i, s: 'l' }))), right = shuffle(items.map((x, i) => ({ t: x[1], i, s: 'r' })));
@@ -287,48 +482,6 @@ function gamePairs() {
         } else if (a.dataset.s === b.dataset.s) { b.classList.add('selected'); g.sel = b; feedback('Escolhe um conceito e depois a sua definição.') }
         else { g.sel = null; feedback('Não correspondem. Procura a relação correta.', true) }
     });
-}
-
-/* ===== Soletra ===== */
-const SPELL = [
-    ['RATO', '🖱️', 'Controla a setinha (o ponteiro) no ecrã.'],
-    ['REDE', '🕸️', 'Liga computadores e telemóveis para partilharem informação.'],
-    ['PASTA', '📁', 'Serve para organizar os ficheiros no computador.'],
-    ['PIXEL', '🟦', 'O quadradinho minúsculo que forma as imagens no ecrã.'],
-    ['DADOS', '📊', 'Informação que os computadores guardam e usam.'],
-    ['TECLADO', '⌨️', 'Tem muitas teclas e serve para escrever letras e números.'],
-    ['MONITOR', '🖥️', 'É o ecrã que mostra as imagens do computador.'],
-    ['DIGITAL', '💻', 'Tudo o que funciona com computadores e tecnologia.'],
-    ['FICHEIRO', '📄', 'Um documento, uma imagem ou um jogo guardado no computador.'],
-    ['INTERNET', '🌐', 'A rede mundial que liga milhões de computadores.'],
-    ['SEGURANÇA', '🛡️', 'Proteger as nossas contas e a nossa informação online.'],
-    ['IMPRESSORA', '🖨️', 'Passa documentos do computador para o papel.']
-];
-const normWord = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z]/g, '').toUpperCase();
-function speakText(t) { if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'pt-PT'; u.rate = .85; speechSynthesis.speak(u); return true } return false }
-function gameTyping() {
-    const [shown, emoji, clue] = SPELL[lvl - 1], word = normWord(shown), hideEmoji = lvl >= 7;
-    g = { word, shown, reveal: 0, emoji, hideEmoji };
-    $('game').innerHTML = `<div class="typing-card"><div class="typing-icon" id="spellEmoji" aria-hidden="true">${hideEmoji ? '❓' : emoji}</div><p class="typing-clue"><b>Pista:</b> ${esc(clue)}</p><p class="typing-count">A palavra tem <b>${word.length}</b> letras.</p><div class="spelling-hint" id="spellSlots" aria-hidden="true"></div><div class="typing-actions"><button type="button" id="spellListen">🔊 Ouvir a palavra</button></div><form id="spellForm" class="textform" novalidate><label class="sr-only" for="spellInput">A tua resposta</label><input id="spellInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="${word.length + 3}" placeholder="Escreve aqui a palavra"><button class="primary" id="spellCheck" type="submit">Verificar ✓</button></form><p class="typing-help">Podes escrever em maiúsculas ou minúsculas. Não te preocupes com os acentos.${hideEmoji ? ' Neste nível o desenho está escondido: usa a dica do Tiko Teko!' : ''}</p></div>`;
-    const input = $('spellInput');
-    const render = () => { const typed = normWord(input.value); $('spellSlots').innerHTML = Array.from(word).map((c, i) => typed[i] ? `<span class="letter-slot filled">${typed[i]}</span>` : (i < g.reveal ? `<span class="letter-slot ghost">${c}</span>` : '<span class="letter-slot">_</span>')).join('') };
-    input.addEventListener('input', render); render();
-    $('spellListen').onclick = () => { if (!speakText(shown)) feedback('A leitura em voz alta não está disponível neste navegador.', false); input.focus() };
-    if (!('speechSynthesis' in window)) $('spellListen').hidden = true;
-    $('spellForm').addEventListener('submit', e => {
-        e.preventDefault(); if (g.finished) return;
-        const answer = normWord(input.value);
-        if (!answer) { feedback('Escreve primeiro a tua resposta.', true, false); input.focus(); return }
-        if (answer === word) { $('spellSlots').innerHTML = Array.from(word).map(c => `<span class="letter-slot filled ok">${c}</span>`).join(''); $('spellEmoji').textContent = emoji; input.disabled = true; finish('Muito bem! Soletraste ' + shown + ' corretamente! ✍️') }
-        else { const right = Array.from(answer).filter((c, i) => c === word[i]).length; feedback(answer.length !== word.length ? `Quase! A palavra tem ${word.length} letras e escreveste ${answer.length}. Tenta outra vez!` : `Quase! Tens ${right} de ${word.length} letras no sítio certo. Tenta outra vez!`, true); input.focus(); input.select() }
-    });
-    input.focus();
-}
-function hintSpell() {
-    if (!g.word || g.finished) return;
-    if (g.hideEmoji && $('spellEmoji').textContent === '❓') { $('spellEmoji').textContent = g.emoji; feedback('💡 Aqui tens o desenho da palavra!'); return }
-    if (g.reveal < g.word.length - 1) { g.reveal++; $('spellInput').dispatchEvent(new Event('input')); feedback(`💡 A palavra começa por «${g.word.slice(0, g.reveal)}». Carrega em 🔊 para a ouvir!`) }
-    else feedback('💡 Já só falta uma letra! Carrega em 🔊 para ouvir a palavra.')
 }
 
 /* ===== Sopa de Letras ===== */
@@ -404,9 +557,9 @@ function genMaze(cols, rows, seed) {
     m[H - 2][W - 2] = 'E'; return m;
 }
 function gameMaze() {
-    const n = 3 + Math.floor((lvl - 1) / 2), map = genMaze(n, n, lvl * 977 + 13), N = n * 2 + 1;
-    g = { map, pos: [1, 1], moves: 0, finished: false, seen: new Set(['1,1']), N };
-    $('game').innerHTML = `<p class="pixel-note">Leva o Tiko até à bandeira. Usa as setas do teclado ou WASD (no telemóvel aparecem os botões por baixo do labirinto). Não precisas de ser rápido!</p><div class="maze-container"><div id="maze" class="maze dyn" style="--n:${N}" role="img" aria-label="Labirinto ${N} por ${N}"></div></div><div class="maze-controls"><button data-dir="up" aria-label="Cima">⬆️</button><div><button data-dir="left" aria-label="Esquerda">⬅️</button><button data-dir="down" aria-label="Baixo">⬇️</button><button data-dir="right" aria-label="Direita">➡️</button></div></div><p id="mazeMoves" class="pixel-note">Movimentos: 0</p><button id="restartMaze">↻ Recomeçar labirinto</button>`;
+    const n = lvl <= 12 ? 3 + Math.floor((lvl - 1) / 2) : 8 + Math.floor((lvl - 13) / 3), map = genMaze(n, n, lvl * 977 + 13), N = n * 2 + 1;
+    g = { map, pos: [1, 1], moves: 0, finished: false, seen: new Set(['1,1']), N, fog: lvl >= 19 };
+    $('game').innerHTML = `<p class="pixel-note">Leva o Tiko até à bandeira. Usa as setas do teclado ou WASD (no telemóvel aparecem os botões por baixo do labirinto). Não precisas de ser rápido!${lvl >= 19 ? ' 🌫️ Há nevoeiro: só vês o que está perto!' : ''}</p><div class="maze-container"><div id="maze" class="maze dyn" style="--n:${N}" role="img" aria-label="Labirinto ${N} por ${N}"></div></div><div class="maze-controls"><button data-dir="up" aria-label="Cima">⬆️</button><div><button data-dir="left" aria-label="Esquerda">⬅️</button><button data-dir="down" aria-label="Baixo">⬇️</button><button data-dir="right" aria-label="Direita">➡️</button></div></div><p id="mazeMoves" class="pixel-note">Movimentos: 0</p><button id="restartMaze">↻ Recomeçar labirinto</button>`;
     $('game').querySelectorAll('[data-dir]').forEach(b => b.onclick = () => move(b.dataset.dir));
     $('restartMaze').onclick = () => gameMaze(); renderMaze();
 }
@@ -415,6 +568,7 @@ function renderMaze() {
     g.map.forEach((row, r) => row.forEach((cell, c) => {
         const s = document.createElement('span'); s.className = 'cell';
         if (cell === '#') s.classList.add('wall'); else if (g.seen.has(r + ',' + c)) s.classList.add('trail');
+        if (g.fog && !g.seen.has(r + ',' + c) && Math.abs(r - g.pos[0]) + Math.abs(c - g.pos[1]) > 4) { s.className = 'cell fog'; el.appendChild(s); return }
         if (cell === 'E') { s.classList.add('exit'); s.textContent = '🏁' }
         if (r === g.pos[0] && c === g.pos[1]) { s.classList.add('player'); s.textContent = '🤖' }
         el.appendChild(s);
@@ -430,13 +584,13 @@ function move(dir) {
     if (g.map[r][c] === 'E') finish('Encontraste a saída em ' + g.moves + ' movimentos! 🧭');
 }
 /* ===== Jogos e funções mantidos ===== */
-function gameKeys() { let q = keys[lvl - 1]; quiz(q[0], q[1], q[2]) }
-function gameSafety() { let q = safety[lvl - 1]; quiz(q[0], q[1], q[2]) }
-function gameTF() { let q = tf[lvl - 1]; quiz(q[0], ['Verdadeiro', 'Falso'], q[1] ? 0 : 1) }
-function gameSequence() { let q = seq[lvl - 1], s = q.slice(0, 5).filter(Boolean); $('game').innerHTML = `<div class="sequence">${s.map(x => `<span>${x}</span>`).join('')}<span>?</span></div><p class="question">Qual é o próximo elemento?</p><div class="options">${q[5].map(x => `<button class="answer" data-s="${x}">${x}</button>`).join('')}</div>`; $('game').querySelectorAll('[data-s]').forEach(b => b.onclick = () => b.dataset.s === q[6] ? finish('Padrão descoberto! 🔢') : feedback('Observa a sequência mais uma vez.', true)) }
+function gameKeys() { const q = levelChoice(keys, lvl) || keys[0]; quiz(q[0], q[1], q[2]) }
+function gameSafety() { const q = levelChoice(safety, lvl) || safety[0]; quiz(q[0], q[1], q[2]) }
+function gameTF() { const q = levelChoice(tf, lvl) || tf[0]; quiz(q[0], ['Verdadeiro', 'Falso'], q[1] ? 0 : 1) }
+function gameSequence() { const q = levelChoice(seq, lvl) || seq[0], s = q.slice(0, 5).filter(Boolean); $('game').innerHTML = `<div class="sequence">${s.map(x => `<span>${x}</span>`).join('')}<span>?</span></div><p class="question">Qual é o próximo elemento?</p><div class="options">${q[5].map(x => `<button class="answer" data-s="${x}">${x}</button>`).join('')}</div>`; $('game').querySelectorAll('[data-s]').forEach(b => b.onclick = () => b.dataset.s === q[6] ? finish('Padrão descoberto! 🔢') : feedback('Observa a sequência mais uma vez.', true)) }
 function gameMemory() { let icons = ['⌨️', '🖥️', '🖱️', '📁', '🔒', '🌐', '🖨️', '💾'], n = Math.min(4 + Math.floor((lvl - 1) / 3), 8), cards = [...icons.slice(0, n), ...icons.slice(0, n)].sort(() => Math.random() - .5); g = { cards, open: [], matched: [], busy: false }; $('game').innerHTML = `<p class="question">Pares: <span id="pc">0/${n}</span></p><div class="memory">${cards.map((_, i) => `<button data-card="${i}">?</button>`).join('')}</div>`; $('game').querySelectorAll('[data-card]').forEach(b => b.onclick = () => flip(+b.dataset.card)) }
 function flip(i) { if (g.busy || g.matched.includes(i) || g.open.includes(i)) return; g.open.push(i); let b = $('game').querySelector(`[data-card="${i}"]`); b.textContent = g.cards[i]; b.classList.add('revealed'); if (g.open.length === 2) { let [a, c] = g.open; if (g.cards[a] === g.cards[c]) { g.matched.push(a, c);[a, c].forEach(j => $('game').querySelector(`[data-card="${j}"]`).classList.add('matched')); g.open = []; $('pc').textContent = g.matched.length / 2 + '/' + g.cards.length / 2; if (g.matched.length === g.cards.length) finish('Encontraste todos os pares! 🧠') } else { g.busy = true; setTimeout(() => { [a, c].forEach(j => { let x = $('game').querySelector(`[data-card="${j}"]`); if (x) { x.textContent = '?'; x.classList.remove('revealed') } }); g.open = []; g.busy = false }, 650) } } }
-function gamePixel() { let t = pixel[lvl - 1]; g = { template: t, mode: 'model', color: 'B', grid: Array(100).fill('.') }; $('game').innerHTML = `<div class="pixel-wrap"><div class="modes"><button class="mode" data-mode="free">🎨 Pintura livre</button><button class="mode active" data-mode="model">🧩 Reproduzir modelo</button></div><b id="pixelTitle">Desafio ${lvl}: ${t[0]}</b><div class="pixel-layout"><div class="reference" id="ref"><b>Modelo de referência</b><div class="refgrid">${t[1].join('').split('').map(ch => `<span style="background:${colors[ch][1]}"></span>`).join('')}</div></div><div class="pixelgrid" id="pixelGrid">${g.grid.map((ch, i) => px(ch, i)).join('')}</div></div><p class="pixel-note" id="pixelNote">Escolhe uma cor e reproduz o modelo píxel a píxel.</p><div class="palette" id="palette">${Object.entries(colors).filter(([k]) => k !== '.').map(([k, v]) => `<button class="swatch ${k === 'B' ? 'selected' : ''}" data-color="${k}" title="${v[0]}" aria-label="${v[0]}" style="background:${v[1]}"></button>`).join('')}<button class="swatch eraser" data-color="." aria-label="Borracha" title="Borracha">⌫</button></div><div class="pixel-tools"><button id="clearPx">🧹 Limpar desenho</button><button id="checkPx" class="primary">Verificar desenho ✓</button></div><section class="pixel-vocabulary"><b>💻 Vocabulário digital</b><div class="pixel-vocabulary-list">${['CPU', 'Memória RAM', 'Disco SSD', 'Pen USB', 'Router', 'Servidor', 'Nuvem digital', 'Base de dados', 'Código QR', 'Bluetooth', 'Sistema operativo', 'Aplicação', 'Navegador web', 'Endereço IP', 'Firewall', 'Cópia de segurança', 'Ficheiro', 'Pasta', 'Wi-Fi', 'Algoritmo', 'Inteligência artificial'].map(x => `<span>${x}</span>`).join('')}</div></section></div>`; $('game').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode)); $('palette').querySelectorAll('[data-color]').forEach(b => b.onclick = () => chooseColor(b.dataset.color)); $('clearPx').onclick = () => { g.grid = Array(100).fill('.'); renderPx(); feedback('Desenho limpo. Podes recomeçar!') }; $('checkPx').onclick = checkPx; renderPx() }
+function gamePixel() { const t = levelChoice(pixel, lvl) || pixel[0]; g = { template: t, mode: 'model', color: 'B', grid: Array(100).fill('.') }; $('game').innerHTML = `<div class="pixel-wrap"><div class="modes"><button class="mode" data-mode="free">🎨 Pintura livre</button><button class="mode active" data-mode="model">🧩 Reproduzir modelo</button></div><b id="pixelTitle">Desafio ${lvl}: ${t[0]}</b><div class="pixel-layout"><div class="reference" id="ref"><b>Modelo de referência</b><div class="refgrid">${t[1].join('').split('').map(ch => `<span style="background:${colors[ch][1]}"></span>`).join('')}</div></div><div class="pixelgrid" id="pixelGrid">${g.grid.map((ch, i) => px(ch, i)).join('')}</div></div><p class="pixel-note" id="pixelNote">Escolhe uma cor e reproduz o modelo píxel a píxel.</p><div class="palette" id="palette">${Object.entries(colors).filter(([k]) => k !== '.').map(([k, v]) => `<button class="swatch ${k === 'B' ? 'selected' : ''}" data-color="${k}" title="${v[0]}" aria-label="${v[0]}" style="background:${v[1]}"></button>`).join('')}<button class="swatch eraser" data-color="." aria-label="Borracha" title="Borracha">⌫</button></div><div class="pixel-tools"><button id="clearPx">🧹 Limpar desenho</button><button id="checkPx" class="primary">Verificar desenho ✓</button></div><section class="pixel-vocabulary"><b>💻 Vocabulário digital</b><div class="pixel-vocabulary-list">${['CPU', 'Memória RAM', 'Disco SSD', 'Pen USB', 'Router', 'Servidor', 'Nuvem digital', 'Base de dados', 'Código QR', 'Bluetooth', 'Sistema operativo', 'Aplicação', 'Navegador web', 'Endereço IP', 'Firewall', 'Cópia de segurança', 'Ficheiro', 'Pasta', 'Wi-Fi', 'Algoritmo', 'Inteligência artificial'].map(x => `<span>${x}</span>`).join('')}</div></section></div>`; $('game').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode)); $('palette').querySelectorAll('[data-color]').forEach(b => b.onclick = () => chooseColor(b.dataset.color)); $('clearPx').onclick = () => { g.grid = Array(100).fill('.'); renderPx(); feedback('Desenho limpo. Podes recomeçar!') }; $('checkPx').onclick = checkPx; renderPx() }
 function px(ch, i) { return `<button class="px" data-px="${i}" aria-label="Píxel ${i + 1}" style="background:${colors[ch][1]}"></button>` }
 function renderPx() { $('pixelGrid').innerHTML = g.grid.map((ch, i) => px(ch, i)).join(''); $('pixelGrid').querySelectorAll('[data-px]').forEach(b => b.onclick = () => { g.grid[+b.dataset.px] = g.color; b.style.background = colors[g.color][1] }) }
 function chooseColor(c) { g.color = c; $('palette').querySelectorAll('[data-color]').forEach(b => b.classList.toggle('selected', b.dataset.color === c)); feedback(c === '.' ? 'Borracha selecionada.' : 'Cor selecionada: ' + colors[c][0] + '.') }
@@ -444,10 +598,25 @@ function setMode(m) { g.mode = m; g.grid = Array(100).fill('.'); $('game').query
 function checkPx() { if (g.mode === 'free') { let n = g.grid.filter(x => x !== '.').length; if (n < 8) return feedback('Pinta pelo menos 8 píxeis para guardar a tua criação.', true); return finish('Criação guardada! Tens imaginação de artista digital! 🎨') } let target = g.template[1].join('').split(''), errors = target.filter((x, i) => g.grid[i] !== x).length; if (!errors) finish('Perfeito! Reproduziste o modelo píxel a píxel! 🏆'); else feedback(`Estás quase! Há ${errors} píxel${errors === 1 ? '' : 's'} para corrigir. Compara com o modelo.`, true) }
 function toggleHelp() { $('help').classList.toggle('hidden'); $('mascot').setAttribute('aria-expanded', String(!$('help').classList.contains('hidden'))); if (!$('help').classList.contains('hidden')) $('chatInput').focus() }
 function chatQuick(text) { chatAsk(text) }
-function toggleAccessibility() { const panel = $('accessibilityPanel'); panel.classList.toggle('hidden'); $('accessibilityToggle').setAttribute('aria-expanded', String(!panel.classList.contains('hidden'))) }
-function accessibilitySettings() { try { return JSON.parse(localStorage.getItem('tikoTekoAccessibility') || '{}') } catch { return {} } }
+function toggleAccessibility() {
+    const panel = $('accessibilityPanel');
+    const toggle = $('accessibilityToggle');
+    if (!panel || !toggle) return;
+    panel.classList.toggle('hidden');
+    toggle.setAttribute('aria-expanded', String(!panel.classList.contains('hidden')));
+}
+function accessibilitySettings() { try { return JSON.parse(localStorage.getItem('tikoTekoAccessibility') || '{}') } catch (e) { return {} } }
 function storeAccessibility(a) { localStorage.setItem('tikoTekoAccessibility', JSON.stringify(a)); loadAccessibility() }
-function loadAccessibility() { const a = accessibilitySettings(); document.documentElement.style.setProperty('--text-scale', a.scale || 1); document.body.classList.toggle('high-contrast', !!a.contrast); document.body.classList.toggle('reduce-motion', !!a.motion); document.body.classList.toggle('dyslexia-friendly', !!a.dyslexia); $('contrastButton').setAttribute('aria-pressed', String(!!a.contrast)); $('motionButton').setAttribute('aria-pressed', String(!!a.motion)); $('fontButton').setAttribute('aria-pressed', String(!!a.dyslexia)) }
+function loadAccessibility() {
+    const a = accessibilitySettings();
+    document.documentElement.style.setProperty('--text-scale', a.scale || 1);
+    document.body.classList.toggle('high-contrast', !!a.contrast);
+    document.body.classList.toggle('reduce-motion', !!a.motion);
+    document.body.classList.toggle('dyslexia-friendly', !!a.dyslexia);
+    const contrastButton = $('contrastButton'); if (contrastButton) contrastButton.setAttribute('aria-pressed', String(!!a.contrast));
+    const motionButton = $('motionButton'); if (motionButton) motionButton.setAttribute('aria-pressed', String(!!a.motion));
+    const fontButton = $('fontButton'); if (fontButton) fontButton.setAttribute('aria-pressed', String(!!a.dyslexia));
+}
 function changeTextSize(delta) { const a = accessibilitySettings(); a.scale = Math.max(.85, Math.min(1.4, Number(a.scale || 1) + delta * .1)); storeAccessibility(a) }
 function toggleContrast() { const a = accessibilitySettings(); a.contrast = !a.contrast; storeAccessibility(a) }
 function toggleReducedMotion() { const a = accessibilitySettings(); a.motion = !a.motion; storeAccessibility(a) }
@@ -470,7 +639,7 @@ function buildDZWorld(L) {
     const rnd = mulberry32(L * 7919 + 101), R = (a, b) => a + rnd() * (b - a), GY = DZ.GY;
     const plats = [], enemies = [], spikes = [], coins = [], bots = [];
     let x = 0, cp = null;
-    const len = 2000 + L * 220;
+    const len = 2000 + Math.min(L, 16) * 220 + Math.max(0, L - 16) * 60;
     const ground = w => { const s = x; plats.push({ x: s, y: GY, w, ground: true }); x += w; return s };
     const coinRow = (sx, w, y, n) => { for (let i = 0; i < n; i++) coins.push({ x: sx + (i + .5) * w / n, y }) };
     const coinArc = (sx, w, y, n, h) => { for (let i = 0; i < n; i++) { const t = (i + .5) / n; coins.push({ x: sx + t * w, y: y - Math.sin(t * Math.PI) * h }) } };
@@ -489,7 +658,7 @@ function buildDZWorld(L) {
         if (t === 'run') { const w = R(220, 330), s = ground(w); coinRow(s + 30, w - 60, GY - 32, Math.floor(w / 55)) }
         else if (t === 'gap') { ground(R(130, 200)); const gw = R(60, Math.min(125, 78 + L * 4)); coinArc(x, gw, GY - 60, 4, 55); x += gw; ground(R(180, 260)) }
         else if (t === 'spikes') { const w = R(320, 400), s = ground(w), sw = Math.min(90, Math.floor(R(38, 42 + L * 4))); spikes.push({ x: s + w / 2 - sw / 2, y: GY - 22, w: sw, h: 22 }); coinArc(s + w / 2 - sw / 2 - 15, sw + 30, GY - 34, 5, 70) }
-        else if (t === 'enemy') { const w = R(320, 430), s = ground(w), n = L >= 6 ? 2 : 1; for (let i = 0; i < n; i++) enemies.push({ x: s + 90 + i * 140, y: GY - 30, w: 34, h: 30, vx: (.7 + L * .06) * (i % 2 ? -1 : 1), minX: s + 30, maxX: s + w - 64, alive: true }); coinRow(s + 80, w - 160, GY - 100, 3) }
+        else if (t === 'enemy') { const w = R(320, 430), s = ground(w), n = L >= 6 ? 2 : 1; for (let i = 0; i < n; i++) enemies.push({ x: s + 90 + i * 140, y: GY - 30, w: 34, h: 30, vx: (.7 + Math.min(L, 16) * .06) * (i % 2 ? -1 : 1), minX: s + 30, maxX: s + w - 64, alive: true }); coinRow(s + 80, w - 160, GY - 100, 3) }
         else if (t === 'float') { const w = R(340, 420), s = ground(w); plats.push({ x: s + 60, y: GY - 80, w: 100 }, { x: s + 220, y: GY - 130, w: 100 }); coinRow(s + 70, 80, GY - 106, 3); coinRow(s + 230, 80, GY - 156, 3) }
         else if (t === 'bridge') { ground(140); const ps = x; for (let i = 0; i < 3; i++) { plats.push({ x: ps + 35 + i * 140, y: GY - 14 - (i % 2) * 34, w: 84 }); coinRow(ps + 45 + i * 140, 64, GY - 60 - (i % 2) * 34, 2) } x = ps + 35 + 3 * 140; ground(200) }
     }
@@ -500,13 +669,13 @@ function buildDZWorld(L) {
 
 function gameInternetRun() {
     stopRunner();
-    const theme = DZ_THEMES[Math.min(3, Math.floor((lvl - 1) / 3))], world = buildDZWorld(lvl), { W, H, GY, PW, PH } = DZ;
+    const theme = DZ_THEMES[Math.floor((lvl - 1) / 3) % DZ_THEMES.length], world = buildDZWorld(lvl), { W, H, GY, PW, PH } = DZ;
     const sprite = new Image(); sprite.src = 'TIKO_TECO.png';
     const S = { x: 70, y: GY - PH, px: 70, py: GY - PH, vx: 0, vy: 0, onGround: true, jumps: 0, coyote: 0, face: 1, inv: 0, hearts: 4, coins: 0, bots: new Set(), hits: 0, started: false, over: false, paused: false, raf: 0, last: 0, cam: 0, t: 0, left: false, right: false, cpOn: false, spawn: { x: 70, y: GY - PH }, parts: [], msgT: 0 };
     g = S; S.raf = 0; S.world = world;
-    $('game').innerHTML = `<div class="runner-wrap danger-zone"><div class="runner-title"><span class="danger-kicker">MISSÃO ${lvl}/12 · ${theme.name.toUpperCase()}</span><h2>⚡ DANGER <em>ZONE</em></h2><p>Atravessa a Internet em segurança: esmaga vírus, foge dos espinhos e resgata os mini-bots!</p></div><div class="runner-hud" aria-live="off"><b id="dzHearts" aria-label="Corações">❤️❤️❤️❤️</b><span id="dzCoins">🪙 0</span><span id="dzBots">🤖 0/3</span><span id="dzProg">PERCURSO: 0%</span></div><div class="runner-stage"><canvas id="runnerCanvas" width="${W}" height="${H}" role="img" aria-label="Jogo Danger Zone: jogo de plataformas. Salta, esmaga vírus, recolhe moedas e resgata mini-bots."></canvas><div class="runner-start" id="runnerStart"><div class="runner-start-art"><span class="orbit orbit-a">🪙</span><span class="orbit orbit-b">🤖</span><img class="runner-mascot" src="TIKO_TECO.png" alt="Tiko Teko"><span class="orbit orbit-c">🦠</span></div><h3>Estás preparado?</h3><p>Corre, salta duas vezes no ar e esmaga os vírus por cima. Resgata 3 mini-bots e chega ao portal!</p><button id="runnerPlay" class="runner-play">▶ PLAY</button><small>O jogo só começa quando carregares em PLAY.</small></div></div><div class="runner-instruction"><span>⌨️ ← → ou A / D</span><span>⬆ ESPAÇO / ↑ = saltar (2×)</span><span>🦠 Esmaga por cima</span><span>🤖 Resgata 3 bots</span></div><div class="runner-controls"><button id="runnerLeft" aria-label="Mover para a esquerda" disabled>◀</button><button id="runnerRight" aria-label="Mover para a direita" disabled>▶</button><button id="runnerJump" class="primary" disabled>⬆ SALTAR</button><button id="runnerPause" disabled>Ⅱ PAUSA</button><button id="runnerRestart">↻ RECOMEÇAR</button></div><p id="runnerMessage" role="status" aria-live="polite">Lê as instruções e carrega em PLAY quando estiveres pronto.</p></div>`;
+    $('game').innerHTML = `<div class="runner-wrap danger-zone"><div class="runner-title"><span class="danger-kicker">MISSÃO ${lvl}/${levelsOf('internet-run')} · ${theme.name.toUpperCase()}</span><h2>⚡ DANGER <em>ZONE</em></h2><p>Atravessa a Internet em segurança: esmaga vírus, foge dos espinhos e resgata os mini-bots!</p></div><div class="runner-hud" aria-live="off"><b id="dzHearts" aria-label="Corações">❤️❤️❤️❤️</b><span id="dzCoins">🪙 0</span><span id="dzBots">🤖 0/3</span><span id="dzProg">PERCURSO: 0%</span></div><div class="runner-stage"><canvas id="runnerCanvas" width="${W}" height="${H}" role="img" aria-label="Jogo Danger Zone: jogo de plataformas. Salta, esmaga vírus, recolhe moedas e resgata mini-bots."></canvas><div class="runner-start" id="runnerStart"><div class="runner-start-art"><span class="orbit orbit-a">🪙</span><span class="orbit orbit-b">🤖</span><img class="runner-mascot" src="TIKO_TECO.png" alt="Tiko Teko"><span class="orbit orbit-c">🦠</span></div><h3>Estás preparado?</h3><p>Corre, salta duas vezes no ar e esmaga os vírus por cima. Resgata 3 mini-bots e chega ao portal!</p><button id="runnerPlay" class="runner-play">▶ PLAY</button><small>O jogo só começa quando carregares em PLAY.</small></div></div><div class="runner-instruction"><span>⌨️ ← → ou A / D</span><span>⬆ ESPAÇO / ↑ = saltar (2×)</span><span>🦠 Esmaga por cima</span><span>🤖 Resgata 3 bots</span></div><div class="runner-controls"><button id="runnerLeft" aria-label="Mover para a esquerda" disabled>◀</button><button id="runnerRight" aria-label="Mover para a direita" disabled>▶</button><button id="runnerJump" class="primary" disabled>⬆ SALTAR</button><button id="runnerPause" disabled>Ⅱ PAUSA</button><button id="runnerRestart">↻ RECOMEÇAR</button></div><p id="runnerMessage" role="status" aria-live="polite">Lê as instruções e carrega em PLAY quando estiveres pronto.</p></div>`;
     const canvas = $('runnerCanvas'), ctx = canvas.getContext('2d'), msg = t => { $('runnerMessage').textContent = t };
-    function tone(f, d = .07) { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; const ac = new AC(), o = ac.createOscillator(), v = ac.createGain(); o.type = 'triangle'; o.frequency.value = f; o.connect(v); v.connect(ac.destination); v.gain.value = .04; o.start(); o.stop(ac.currentTime + d); o.onended = () => ac.close() } catch { } }
+    function tone(f, d = .07) { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; const ac = new AC(), o = ac.createOscillator(), v = ac.createGain(); o.type = 'triangle'; o.frequency.value = f; o.connect(v); v.connect(ac.destination); v.gain.value = .04; o.start(); o.stop(ac.currentTime + d); o.onended = () => ac.close() } catch (e) { } }
     const burst = (x, y, c, n = 8) => { for (let i = 0; i < n; i++) S.parts.push({ x, y, vx: (Math.random() - .5) * 5, vy: -Math.random() * 4 - 1, life: 28 + Math.random() * 14, c, s: 2 + Math.random() * 3 }) };
     function jump() {
         if (!S.started || S.over || S.paused) return;
@@ -523,7 +692,7 @@ function gameInternetRun() {
     }
     function update(dt) {
         S.t += dt; S.px = S.x; S.py = S.y;
-        const acc = .6 * dt, maxV = 3.7 + lvl * .06;
+        const acc = .6 * dt, maxV = 3.7 + Math.min(lvl, 16) * .06;
         if (S.left) { S.vx -= acc; S.face = -1 } if (S.right) { S.vx += acc; S.face = 1 }
         if (!S.left && !S.right) S.vx *= Math.pow(S.onGround ? .78 : .95, dt);
         S.vx = Math.max(-maxV, Math.min(maxV, S.vx));
@@ -651,7 +820,7 @@ function gameInternetRun() {
 
 /* ===== Dicas e chatbot ===== */
 function hint() {
-    if (act === 'typing' && g.word) { hintSpell(); return }
+    if (g && g.hintFn) { g.hintFn(); return }
     if (act === 'wordsearch' && g.placed) { hintWords(); return }
     const h = {
         keys: 'Lê a função de cada tecla e elimina as opções.', memory: 'Vira duas cartas e memoriza a posição dos símbolos.', pairs: 'Procura a função que combina com cada equipamento.',
@@ -666,6 +835,10 @@ function hint() {
         network: 'A mensagem sai do teu dispositivo, passa pelo Wi-Fi e pelo router, viaja pela Internet e chega ao servidor.',
         virusrush: 'Salta antes de chegares à borda! Encostado a uma parede, carrega em saltar para dares um salto de parede. Segura o salto para ires mais alto.',
         ergo: 'Pensa no conforto: costas apoiadas, pés no chão, ecrã à altura dos olhos e pausas frequentes (regra 20-20-20).',
+        invasao: 'Escreve a primeira letra de um bot para apontares a ele e continua até ao fim da palavra. Esc larga o bot.',
+        cavaleiro: 'Ataca os bugs com J, X ou Z e salta com Espaço. Se ficares sem energia, tenta outra vez. Pega nas 🔋 para recuperar!',
+        golo: 'Pensa no caminho: o robô empurra a bola ao andar e chuta-a com ⚽. Usa 🔁 para repetir passos.',
+        milionario: 'Elimina as respostas absurdas primeiro e usa as ajudas quando tiveres dúvidas.',
         'internet-run': 'Carrega em PLAY para começar. Move com ← → e salta com Espaço — salta outra vez no ar para um duplo salto! Esmaga os vírus caindo em cima deles e foge dos espinhos. Os mini-bots estão em plataformas altas.'
     };
     helper = h[act] || 'Continua a tentar! Cada tentativa ajuda-te a aprender.'; $('helpText').textContent = helper; $('help').classList.remove('hidden'); $('mascot').setAttribute('aria-expanded', 'true'); feedback('💡 ' + helper, false);
@@ -673,7 +846,11 @@ function hint() {
 function chatAsk(raw) {
     const q = String(raw || '').trim(); if (!q) return; const s = q.toLocaleLowerCase('pt-PT');
     let answer = 'Estou aqui para ajudar! Escolhe um jogo, lê as instruções e experimenta. Se precisares, carrega em “Dica do Tiko Teko”.';
-    if (s.includes('ficheiro') || s.includes('pasta') || s.includes('extens')) answer = 'Em Ficheiros e Pastas arrastas cada ficheiro para a pasta certa. A extensão vem depois do ponto: .docx (Word), .xlsx (Excel), .pptx (PowerPoint), .jpg e .png (imagens).';
+    if (s.includes('invas') || s.includes('ztype') || s.includes('digitar')) answer = 'Na Invasão dos Bots carrega em PLAY e escreve a primeira letra de um bot. Continua até ao fim da palavra para o destruir! Esc larga o bot. Não deixes os bots chegar à linha de defesa. Podes escrever sem acentos.';
+    else if (s.includes('cavaleiro') || s.includes('caverna') || s.includes('hollow')) answer = 'No Cavaleiro das Cavernas andas com ← → (ou A/D), saltas com Espaço e atacas com J, X ou Z. Mais à frente ganhas o ataque para baixo (pogo), o dash (K, C ou Shift) e o salto duplo. Chega à porta; nos níveis de chefe, derrota-o primeiro!';
+    else if (s.includes('golo') || s.includes('futebol') || s.includes('blocos') || s.includes('scratch') || s.includes('programa')) answer = 'No Programa o Golo juntas blocos (andar, virar, chutar, repetir) para o robô levar a bola à baliza. O robô empurra a bola quando anda e chuta-a com ⚽. Usa 🔁 para repetir passos e poupar blocos!';
+    else if (s.includes('milion') || s.includes('quem quer') || s.includes('plateia')) answer = 'No Quem Quer Ser Tiko-Milionário cada ronda tem 5 perguntas. Escolhe uma resposta e confirma. Tens 3 ajudas por ronda: 50:50, plateia e ligar ao Tiko. Se errares, tentas a ronda outra vez!';
+    else if (s.includes('ficheiro') || s.includes('pasta') || s.includes('extens')) answer = 'Em Ficheiros e Pastas arrastas cada ficheiro para a pasta certa. A extensão vem depois do ponto: .docx (Word), .xlsx (Excel), .pptx (PowerPoint), .jpg e .png (imagens).';
     else if (s.includes('rede') || s.includes('router') || s.includes('wi-fi') || s.includes('wifi')) answer = 'Em Redes segues o caminho de uma mensagem: dispositivo → Wi-Fi → router → Internet → servidor. O router distribui a ligação e o servidor guarda sites e ficheiros.';
     else if (s.includes('vírus') || s.includes('virus') || s.includes('hacker') || s.includes('rush')) answer = 'No Vírus Rush usas as setas ou A/D para andar e Espaço, ↑ ou W para saltar. Encosta-te a uma parede e salta para saltares da parede. Se um vírus ou hacker te apanhar, voltas logo ao início!';
     else if (s.includes('ergonomia') || s.includes('postura') || s.includes('costas')) answer = 'Em Postura Perfeita aprendes a ergonomia: costas apoiadas, pés no chão, ecrã à altura dos olhos, pulsos retos e pausas. Lembra-te da regra 20-20-20 para os olhos!';
@@ -685,10 +862,10 @@ function chatAsk(raw) {
     else if (s.includes('powerpoint') || s.includes('diapositivo') || s.includes('apresenta')) answer = 'No PowerPoint Studio escolhes esquemas, ordenas diapositivos e aprendes boas práticas: pouco texto, letra grande e bom contraste. A transição é entre diapositivos; a animação é dentro de um diapositivo.';
     else if (s.includes('danger') || s.includes('runner') || s.includes('plataforma') || s.includes('saltar') || s.includes('bot')) answer = 'Na Danger Zone, carrega em PLAY. Move o Tiko com as setas ← →, salta com Espaço e salta outra vez no ar. Esmaga os vírus por cima, foge dos espinhos, recolhe moedas e resgata 3 mini-bots até ao portal!';
     else if (s.includes('conquista') || s.includes('medalha') || s.includes('título') || s.includes('titulo') || s.includes('missão') || s.includes('missao') || s.includes('ranking') || s.includes('pontos') || s.includes('recorde')) answer = 'Cada nível novo dá 10 pontos e os pontos mudam o teu título. Desbloqueia medalhas e prémios (mascotes e molduras) em 🏅 Conquistas: termina jogos, joga dias seguidos, completa a missão do dia (3 níveis) e resolve níveis sem erros!';
-    else if (s.includes('como jogo') || s.includes('começar') || s.includes('jogar')) answer = 'Escolhe um dos 20 jogos. Cada jogo tem 12 níveis. Lê a pergunta, escolhe ou escreve a resposta e recebe feedback. Podes avançar ou voltar entre níveis!';
-    else if (s.includes('dica') || s.includes('ajuda')) answer = act ? ('Dica para ' + (A[act]?.[1] || 'este jogo') + ': ' + (desc[act] || 'lê as instruções com calma') + ' Usa o botão “Dica do Tiko Teko” para uma pista específica.') : 'Escolhe primeiro um jogo e depois carrega no botão “Dica do Tiko Teko”. Estou aqui para ajudar!';
+    else if (s.includes('como jogo') || s.includes('começar') || s.includes('jogar')) answer = 'Escolhe um dos 24 jogos. Cada jogo tem 12 níveis. Lê a pergunta, escolhe ou escreve a resposta e recebe feedback. Podes avançar ou voltar entre níveis!';
+    else if (s.includes('dica') || s.includes('ajuda')) answer = act ? ('Dica para ' + (A[act] && A[act][1] ? A[act][1] : 'este jogo') + ': ' + (desc[act] || 'lê as instruções com calma') + ' Usa o botão “Dica do Tiko Teko” para uma pista específica.') : 'Escolhe primeiro um jogo e depois carrega no botão “Dica do Tiko Teko”. Estou aqui para ajudar!';
     else if (s.includes('acessibilidade') || s.includes('letra') || s.includes('contraste') || s.includes('anima')) answer = 'Abre o menu ♿ Acessibilidade no topo. Podes aumentar ou diminuir o texto, ativar alto contraste, reduzir animações ou escolher uma letra fácil de ler.';
-    else if (s.includes('soletra') || s.includes('palavra')) answer = 'No Soletra, lê a pista e carrega em 🔊 para ouvir a palavra. Escreve-a nos quadradinhos. Não precisas de acentos!';
+    else if (s.includes('soletra') || s.includes('transcrev') || s.includes('procura as teclas')) answer = 'Na Procura as Teclas transcreves um texto sobre tecnologia no teclado do computador (ou tocas nas teclas do ecrã). Nos primeiros níveis a tecla seguinte acende-se; mais à frente tens de a procurar sozinho. Precisas de 70% de precisão para passar!';
     else if (s.includes('sopa')) answer = 'Na Sopa de Letras, clica na primeira e depois na última letra de cada palavra da lista. Também podes arrastar com o rato. A dica faz uma letra piscar!';
     else if (s.includes('pixel') || s.includes('desenho')) answer = 'No Pixel Art TIC, escolhe uma cor e pinta os quadradinhos. Podes criar livremente ou reproduzir um modelo. Usa a borracha para apagar.';
     else if (s.includes('internet') || s.includes('segurança') || s.includes('palavra-passe')) answer = 'Na Internet, protege os teus dados pessoais, não partilhes palavras-passe e pede ajuda a um adulto de confiança se algo te deixar desconfortável.';

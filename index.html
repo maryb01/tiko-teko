@@ -21,8 +21,9 @@
 <body>
     <header><a class="brand" href="#" onclick="dashboard();return false"><img src="TIKO_TECO.png" alt=""
                 class="brand-img"> TIKO TEKO</a>
-        <nav><button onclick="dashboard()">Início</button><button onclick="showAchievements()">🏅
-                Conquistas</button><button onclick="toggleAccessibility()" id="accessibilityToggle"
+        <nav><button id="navHome" onclick="dashboard()">Início</button><button id="navAch"
+                onclick="showAchievements()">🏅
+                Conquistas</button><button id="accessibilityToggle" onclick="toggleAccessibility()"
                 aria-expanded="false">♿ Acessibilidade</button>
         </nav>
     </header>
@@ -30,12 +31,37 @@
         <div class="accessibility-head"><strong>♿ Acessibilidade</strong><button onclick="toggleAccessibility()"
                 aria-label="Fechar menu">✕</button></div>
         <p>Personaliza a plataforma para jogares com mais conforto.</p>
-        <div class="accessibility-actions"><button onclick="changeTextSize(1)">A+ Aumentar texto</button><button
-                onclick="changeTextSize(-1)">A− Diminuir texto</button><button onclick="toggleContrast()"
-                id="contrastButton" aria-pressed="false">◐ Alto contraste</button><button
-                onclick="toggleReducedMotion()" id="motionButton" aria-pressed="false">⏸ Reduzir
+        <div class="language-block">
+            <label for="languageSelect" id="languageLabel">🌍 Idioma</label>
+            <select id="languageSelect" onchange="setLanguage(this.value)">
+                <option value="pt">Português (Portugal)</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+            </select>
+        </div>
+        <div class="tts-controls">
+            <button id="ttsPlay" type="button" onclick="toggleSpeech()">🔊 Ler em voz alta</button>
+            <div class="tts-row">
+                <button id="ttsPause" type="button" onclick="pauseSpeech()">⏸ Pausar</button>
+                <button id="ttsStop" type="button" onclick="stopSpeech()">⏹ Parar</button>
+            </div>
+            <label for="ttsRate" id="ttsRateLabel">Velocidade</label>
+            <input id="ttsRate" type="range" min="0.6" max="1.5" step="0.1" value="1"
+                onchange="setSpeechRate(this.value)">
+            <label for="ttsVoice" id="ttsVoiceLabel">Voz</label>
+            <select id="ttsVoice" onchange="setSpeechVoice(this.value)">
+                <option value="">Voz padrão</option>
+            </select>
+        </div>
+        <div class="accessibility-actions"><button id="increaseTextBtn" onclick="changeTextSize(1)">A+ Aumentar
+                texto</button><button id="decreaseTextBtn" onclick="changeTextSize(-1)">A− Diminuir
+                texto</button><button onclick="toggleContrast()" id="contrastButton" aria-pressed="false">◐ Alto
+                contraste</button><button onclick="toggleReducedMotion()" id="motionButton" aria-pressed="false">⏸
+                Reduzir
                 animações</button><button onclick="toggleDyslexiaFont()" id="fontButton" aria-pressed="false">Aa Letra
-                fácil de ler</button><button onclick="resetAccessibility()">Repor preferências</button></div>
+                fácil de ler</button><button id="resetAccessibilityBtn" onclick="resetAccessibility()">Repor
+                preferências</button></div>
         <p class="note">Podes usar o teclado, o rato ou os controlos no ecrã.</p>
     </div>
     <main>
@@ -44,10 +70,11 @@
                 <div class="welcome-orbit"><span>✦</span><span>✧</span><span>✦</span><img src="TIKO_TECO.png"
                         alt="Tiko Teko, o teu companheiro de aventuras" class="profile-mascot"></div>
                 <div class="intro-copy"><small>APRENDER · EXPLORAR · JOGAR</small>
-                    <h1>Olá! Eu sou o Tiko Teko!</h1>
+                    <h1 id="profileWelcome">Olá! Eu sou o Tiko Teko!</h1>
                     <p>Prepara-te para descobrir o mundo digital através de jogos, desafios e aventuras. Aqui aprendes
                         ao teu ritmo, experimentas e divertes-te!</p>
-                    <div class="intro-pills"><span>🎮 20 jogos</span><span>⭐ 240 níveis</span><span>🏅
+                    <div class="intro-pills"><span>🎮 10 jogos</span><span>🧩 16 atividades</span><span>⭐ 432
+                            níveis</span><span>🏅
                             Conquistas</span><span>♿ Inclusivo</span>
                     </div>
                 </div>
@@ -80,19 +107,14 @@
                 <div class="home-hero-copy"><small>BEM-VINDO AO TEU UNIVERSO DIGITAL</small>
                     <h1>Olá, <span id="homeAvatar">🤖</span> <span id="welcome"></span>!</h1>
                     <p>O Tiko Teko está pronto para uma nova aventura contigo. Escolhe um jogo, descobre, aprende e
-                        diverte-te!</p><button class="primary"
+                        diverte-te!</p><button id="exploreButton" class="primary"
                         onclick="document.getElementById('gamesSection').scrollIntoView({behavior:'smooth'})">Explorar
                         jogos ↓</button> <button class="secondary" onclick="showAchievements('look')">🎨 O meu
                         visual</button>
                 </div>
                 <div class="home-mascot-stage"><span class="spark s1">✦</span><span class="spark s2">✧</span><img
                         src="TIKO_TECO.png" alt="Tiko Teko a dar as boas-vindas" class="home-mascot"></div>
-                <div class="speech-bubble">Olá! Vamos explorar a Internet em segurança! 👋</div>
-            </div>
-            <div class="stats">
-                <div>⭐ <b id="points">0</b><small>Pontos</small></div>
-                <div>🎯 <b id="completed">0/240</b><small>Níveis concluídos</small></div>
-                <div>🏅 <b id="achCount">0/0</b><small>Conquistas</small></div>
+                <div class="speech-bubble"> Aprende mais sobre as Noções Básicas de Informática! 👋</div>
             </div>
             <div class="ach-home">
                 <div class="title-card" id="titleCard"></div>
@@ -101,10 +123,15 @@
             <div class="next-ach" id="nextAch"></div>
             <div id="gamesSection" class="games-heading">
                 <div><small>ESCOLHE A TUA AVENTURA</small>
-                    <h2>Todos os jogos e atividades</h2>
-                </div><span id="gamesCount">20 jogos · 240 níveis</span>
+                    <h2 id="gamesHeader">Todos os jogos e atividades</h2>
+                </div><span id="gamesCount">10 jogos · 16 atividades · 432 níveis</span>
             </div>
             <div class="games" id="games"></div>
+            <div class="stats">
+                <div>⭐ <b id="points">0</b><small>Pontos</small></div>
+                <div>🎯 <b id="completed">0/432</b><small>Níveis concluídos</small></div>
+                <div>🏅 <b id="achCount">0/0</b><small>Conquistas</small></div>
+            </div>
             <div class="change-player"><span>Terminaste? O próximo jogador pode escolher outra alcunha e
                     mascote.</span><button onclick="changeProfile()">Mudar de jogador</button></div>
         </section>
@@ -116,7 +143,8 @@
                 </div>
             </div>
             <div class="panel">
-                <div class="levelbar"><label>Nível <select id="level"></select></label>
+                <div class="levelbar"><label id="levelLabel" for="level">Nível</label><select id="level"
+                        aria-label="Selecionar nível"></select>
                     <div class="progress"><span id="progress"></span></div><span id="levelText"></span>
                 </div>
                 <p id="instructions" class="instructions"></p>
